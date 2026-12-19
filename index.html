@@ -349,6 +349,7 @@ h1{font-size:27px;font-weight:800;line-height:1.05;color:var(--yel);margin:0;ove
 .shopInfo b{display:block;font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-size:20px;font-weight:800;line-height:1.15}
 .shopInfo p{margin:4px 0 10px;font-size:15px;color:#4e4535}
 .shopInfo .btn{width:100%}
+.shopInfo .pz{margin:-4px 0 10px;font-weight:800;color:#15110c}
 .shopInfo .hint{margin:8px 0 0;font-size:13px;color:#7a6a50}
 .shopGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .it{display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 3px 7px;border-radius:16px;border:2px solid #e6d8b6;background:#fffdf7;cursor:pointer;color:#1d1710;position:relative;transition:transform .12s}
@@ -358,7 +359,7 @@ h1{font-size:27px;font-weight:800;line-height:1.05;color:var(--yel);margin:0;ove
 .it b{font-size:13px;line-height:1.15;font-weight:800;text-align:center}
 .it .pr{display:inline-flex;align-items:center;gap:3px;font:800 13px/1 Nunito,system-ui,sans-serif;color:#8a6410}
 .it .pr i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0b0,#e8b84a 60%,#9c6b14)}
-.it .stt{font-size:13px;font-weight:800;color:#6e6250}
+.it .stt{font-size:12px;font-weight:700;color:#6e6250;white-space:nowrap}
 .it.poor .pr{color:#b0685a}
 .it.sel{border-color:var(--ink);box-shadow:0 0 0 3px var(--yel)}
 .it.worn::after{content:"✓";position:absolute;top:4px;right:5px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--yel);font:800 13px/20px Nunito,system-ui,sans-serif;text-align:center}
@@ -435,6 +436,7 @@ h1{font-size:27px;font-weight:800;line-height:1.05;color:var(--yel);margin:0;ove
 }
 @media (prefers-reduced-motion:reduce){.modal,.modal .card,.find .burst::before,#toast::after,.medal{animation:none!important}.tailSway,.crestFlick,.snow,.sway,.flame,.fire path,#nfBreath,.stat.low svg{animation:none}}
 @media (max-height:640px){#stats{margin:6px 0 6px;gap:4px 14px}.act{min-height:58px}h1{font-size:23px}#actions{margin-top:10px}}
+.wrule .np{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -454,7 +456,7 @@ h1{font-size:27px;font-weight:800;line-height:1.05;color:var(--yel);margin:0;ove
   <header>
     <svg class="crest" viewBox="0 0 34 38" aria-hidden="true"><path d="M2 2h30v17c0 9-7 15-15 17C9 34 2 28 2 19z" fill="#f2c230" stroke="#15110c" stroke-width="2"/><path d="M2 2h30v6H2z" fill="#15110c"/><circle cx="10.5" cy="13.5" r="3.2" fill="#15110c"/><circle cx="23.5" cy="13.5" r="3.2" fill="#15110c"/><path d="M17 11c-6.5 0-9.5 5-9.5 9.5 0 5.5 4.5 9.5 9.5 11.5 5-2 9.5-6 9.5-11.5 0-4.5-3-9.5-9.5-9.5z" fill="#fbf5e6" stroke="#15110c" stroke-width="1.4"/><path d="M16 29c-1.4-4.6-3.4-9.6-6.6-13.4l3-2.4c2 4.4 3.6 9.6 4.4 15.6zM18 29c1.4-4.6 3.4-9.6 6.6-13.4l-3-2.4c-2 4.4-3.6 9.6-4.4 15.6z" fill="#15110c"/><ellipse cx="17" cy="29.5" rx="2" ry="1.5" fill="#15110c"/></svg>
     <div class="who"><h1 id="nfName">Dein Tierwesen</h1><p class="sub" id="daySub">Eine Eule ist unterwegs …</p></div>
-    <button class="chip" id="coinChip" aria-label="Galleonen – zum Laden Madam Malkins"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f2c230" stroke="#b9850f" stroke-width="1.6"/><path d="M15 9.7A3.5 3.5 0 1 0 15.4 13H12" stroke="#15110c" stroke-width="2"/></svg><span id="coinN">0</span><i class="dot" id="coinDot" hidden></i></button>
+    <button class="chip" id="coinChip" aria-label="Deine Galleonen – zum Laden von Madam Malkins"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f2c230" stroke="#b9850f" stroke-width="1.6"/><path d="M15 9.7A3.5 3.5 0 1 0 15.4 13H12" stroke="#15110c" stroke-width="2"/></svg><span id="coinN">0</span><i class="dot" id="coinDot" hidden></i></button>
     <button class="chip" id="achChip" aria-label="Erfolge anzeigen"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg><span id="achN">0</span></button>
     <button class="chip ico" id="menuBtn" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
   </header>
@@ -835,7 +837,7 @@ const KINDS = {
     hello: 'Hast du was Glänzendes für mich?',
     idle: [['sniff', 2200, 3], ['coins', 3600, 3], ['look', 2800, 2], ['waddle', 3400, 2], ['hop', 1400, 2, 1], ['yawn', 2600, 1]],
     leave: [['dig', 2200], ['sink', 1000]], back: ['emerge', 1300], dig: true, trail: 'dirt',
-    huntGo: ['Ich geh dann mal buddeln. Pass solange auf den Adventskranz auf!', 'Ich rieche Gold! Bin gleich wieder da …'],
+    huntGo: ['Ich geh dann mal buddeln. Pass so lange auf den Adventskranz auf!', 'Ich rieche Gold! Bin gleich wieder da …'],
     dirty: 'Beim Buddeln ist das Fell ganz schön schmutzig geworden.',
     lines: ['Glitzert da was? Ich hab was Glänzendes gesehen!', 'Ich hab nichts geklaut. Ehrlich. *klimper klimper*', 'In meinen Bauchbeutel passt mehr als in eine ganze Gringotts-Lore.', 'Mein Patronus wäre bestimmt auch ein Niffler.', 'Ob die Kobolde merken, wenn eine Galleone fehlt?', 'Dachse und Niffler buddeln beide gern. Wir wären prima Freunde.'],
     vb: [-64, -170, 128, 176], mouthY: 302, headY: 198,
@@ -849,21 +851,21 @@ const KINDS = {
     idle: [['look', 2800, 3], ['dance', 3000, 3], ['hop', 1400, 2, 1], ['waddle', 3400, 2], ['sniff', 2200, 2], ['yawn', 2600, 1]],
     leave: [['hop', 1400], ['tiptoe', 1600]], back: ['tipback', 1600], trail: 'moondust',
     huntGo: ['Ich mach eine kleine Mondscheinwanderung. Bin gleich zurück!', 'Draußen glitzert der Schnee wie Sternenstaub. Ich schau mal nach …'],
-    dirty: 'Auf der verschneiten Wiese ist {n} ganz schön schmutzig geworden.',
+    dirty: 'Auf der matschigen Wiese ist {n} ganz schön schmutzig geworden.',
     lines: ['Wenn der Mond scheint, muss ich einfach tanzen!', 'Mondkälber kommen eigentlich nur bei Vollmond heraus. Für dich mache ich eine Ausnahme.', 'Meine Augen sind so groß, damit ich dich noch besser sehen kann!', 'Pssst … ich bin ein bisschen schüchtern. Aber dich mag ich.', 'Newt Scamander hat auch Mondkälber gefüttert. Ob er Kesselkuchen dabeihatte?', 'Siehst du den Mond auf meiner Stirn? Der leuchtet nur für dich.'],
     vb: [-74, -170, 148, 176], mouthY: 292, headY: 202,
     o: { head: '0 -58px', earL: '-47px -110px', earR: '47px -110px', armL: '-40px -62px', armR: '40px -62px', eyesOpen: '0 -104px', snout: '0 -85px', mouthO: '0 -76px', tear: '-27px -92px', foam: '0 -150px', hold: '0 0', footL: '-22px 0', footR: '22px 0' }
   },
   phoenix: {
     label: 'Phönix', dein: 'dein Phönix', dieser: 'dieser kleine Phönix', er: 'er', Er: 'Er', ihn: 'ihn', def: 'Funke',
-    desc: 'Ein kleines Feuerküken mit goldenem Federschopf. Fliegt los und bringt Schätze mit.',
+    desc: 'Ein kleines Feuerküken mit goldenem Federschopf. Flattert los und bringt dir Schätze mit.',
     crate: 'Er plustert sich schon ungeduldig in seinem Nest auf. Gib ihm einen Namen, dann darf er losflattern.',
     hello: '*zwitscher* Darf ich mich auf deine Schulter setzen?',
     idle: [['flutter', 2400, 3], ['preen', 2400, 3], ['look', 2800, 2], ['hop', 1400, 2, 1], ['sniff', 2200, 2], ['yawn', 2600, 1]],
     leave: [['flyoff', 1300]], back: ['flyin', 1500], trail: 'ember',
     huntGo: ['Ich flieg mal eine Runde übers Schloss. Halt Ausschau nach mir!', 'Da hinten hat was geglänzt. Bin gleich zurück!'],
     dirty: 'Beim Flug durch den Kamin sind die Federn ganz rußig geworden.',
-    lines: ['Phönixtränen können heilen. Aber ich bin viel zu glücklich zum Weinen!', 'Wenn ich groß bin, kann ich richtig schwere Sachen tragen. Fast so schwer wie einen Kesselkuchen.', 'Vorsicht, ich bin ein bisschen heiß! *zwitscher*', 'Phönixe sind ganz treue Freunde. Wie Hufflepuffs!', 'Ein Phönix singt, wenn jemand Mut braucht. Brauchst du ein Lied, {o}?', 'Meine Schwanzfedern glühen, wenn ich mich freue. Guck mal!'],
+    lines: ['Phönixtränen können heilen. Aber ich bin viel zu glücklich zum Weinen!', 'Wenn ich groß bin, kann ich richtig schwere Sachen tragen. Sogar einen ganzen Kesselkuchen!', 'Vorsicht, ich bin ein bisschen heiß! *zwitscher*', 'Phönixe sind treue Freunde. Genau wie Hufflepuffs!', 'Ein Phönix singt, wenn jemand Mut braucht. Brauchst du ein Lied, {o}?', 'Meine Schwanzfedern glühen, wenn ich mich freue. Guck mal!'],
     vb: [-64, -180, 136, 186], mouthY: 292, headY: 190,
     o: { head: '0 -58px', earL: '-4px -151px', earR: '11px -149px', armL: '-40px -64px', armR: '40px -64px', eyesOpen: '0 -102px', snout: '0 -88px', mouthO: '0 -75.5px', tear: '-27px -90px', foam: '0 -150px', hold: '0 0', footL: '-22px 0', footR: '22px 0' }
   }
@@ -874,14 +876,14 @@ const RATE = { // Punkte pro Stunde
 };
 
 const LN = {
-  hello: ['Hallo {o}! Schön, dass du da bist.', 'Da bist du ja! Hast du was Glänzendes dabei?', '{o}! Ich hab dich schon vermisst.'],
-  back: ['Da bist du ja wieder, {o}! Ich hab dich sooo vermisst.', 'Endlich! Ich hab die ganze Zeit Münzen gezählt, bis du kommst.'],
+  hello: ['Hallo {o}! Schön, dass du da bist.', 'Da bist du ja! Ich hab schon auf dich gewartet.', '{o}! Ich hab dich schon vermisst.'],
+  back: ['Da bist du ja wieder, {o}! Ich hab dich sooo vermisst.', 'Endlich! Ich hab die ganze Zeit Münzen gezählt und auf dich gewartet.'],
   happy: [
     'Wenn Newt Scamander wüsste, wie gut ich es bei dir habe, {o}!',
     'Muggel haben so viele glänzende Sachen. Unglaublich!',
     'Ist das da drüben ein Goldener Schnatz? … Ach nee, nur eine Kerze.',
     'Ich hab dich lieber als alle Galleonen der Welt. Na ja … fast.',
-    'Unheil angerichtet! … Keine Sorge, war nur Spaß.',
+    'Ich schwöre feierlich, ich bin ein Tunichtgut! … Na gut, ein kleiner.',
     'Newt Scamander war auch ein Hufflepuff. Kein Wunder, dass er Tierwesen so mag!',
     'Hufflepuffs sind treu und geduldig. Treu bin ich schon … Geduld üben wir noch.',
     'Die Küche ist gleich nebenan. Ich rieche Kürbispastete!'
@@ -890,13 +892,13 @@ const LN = {
   need: {
     food: ['Mein Bauch knurrt lauter als ein Hippogreif!', 'Ein Kesselkuchen wär jetzt himmlisch …', 'Hunger! Ich würde sogar eine Bertie-Botts-Bohne mit Ohrenschmalz-Geschmack essen.'],
     clean: ['Ich fühl mich schmuddelig wie ein Knallrümpfiger Kröter.', 'Ich glänze gar nicht mehr … Ratzeputz, bitte!'],
-    fun: ['Mir ist so langweilig … nicht mal ein Knut zum Zählen.', 'Wollen wir auf Schatzsuche gehen? Bitte, bitte!', 'Mir ist so trüb, als wäre ein Dementor vorbeigeflogen.'],
+    fun: ['Mir ist so langweilig … nicht mal ein Knut zum Zählen.', 'Wollen wir auf Schatzsuche gehen? Bitte, bitte!', 'Ich fühl mich, als wäre gerade ein Dementor vorbeigeschwebt.'],
     energy: ['Gäääähn … mir fallen gleich die Äuglein zu.', 'So müde … ein Nickerchen wäre jetzt magisch.']
   },
   full: ['Ich bin pappsatt – da passt nicht mal mehr ein Knut rein!', 'Noch ein Bissen, und ich platze wie ein Knallbonbon.'],
   clean: ['Ich glänze schon wie der Trimagische Pokal!', 'Noch sauberer geht nicht – frag die Hauselfen.'],
-  bathDone: ['Jetzt glänze ich wie eine frisch geprägte Galleone!', 'Blitzeblank! Wie poliert in Gringotts.'],
-  huntBack: ['Schau mal, was ich gefunden habe!', 'Tadaa! Rate mal, was ich ausgebuddelt habe!'],
+  bathDone: ['Jetzt glänze ich wie eine frisch geprägte Galleone!', 'Blitzblank! Wie frisch poliert.'],
+  huntBack: ['Schau mal, was ich gefunden habe!', 'Tadaa! Rate mal, was ich mitgebracht habe!'],
   tooTired: ['Zu müde für Abenteuer … erst ein Nickerchen?'],
   away: '{n} ist noch auf Schatzsuche!',
   asleep: 'Psst … {n} schläft. Mit „Lumos“ weckst du {ihn}.',
@@ -921,7 +923,7 @@ const SAYS = {
   barrel: () => ['Im Takt von „Helga Hufflepuff“ ans Fass klopfen, dann geht der Eingang auf. Falscher Takt gibt eine Essigdusche!'],
   plant: () => ['Professor Sprout wäre stolz auf unsere Pflanzen.', 'Die Pflanze wackelt. Oder bin das ich?'],
   fire: () => ['Eine Prise Flohpulver, und ab in die Winkelgasse!', 'Schön warm hier am Kamin.'],
-  kranz: () => { const d = new Date(); return d.getMonth() === 11 && d.getDate() <= 24 ? ['Alle vier Kerzen brennen. Bald ist Weihnachten!', 'Die Kerzen glänzen so schön. Darf ich eine behalten?'] : ['Die Kerzen glänzen so schön. Darf ich eine behalten?']; }
+  kranz: () => { const d = new Date(); return d.getMonth() === 11 && d.getDate() <= 24 ? ['Alle vier Kerzen brennen. Bald ist Weihnachten!', 'Der Adventskranz duftet nach Tanne und Zimt.'] : ['Der Adventskranz duftet nach Tanne und Zimt.']; }
 };
 
 const FSVG = {
@@ -942,16 +944,17 @@ const BEANS = [['Schokolade', 1, '#6b3b1f'], ['Toffee', 1, '#c98a3a'], ['Erdbeer
 const FINDS = [
   { k: 'knut', t: 'Ein Beutel voller Knuts', i: 'coins', c: [2, 4], w: 26, note: 'Klimpert herrlich!' },
   { k: 'sickel', t: 'Eine Handvoll Sickel', i: 'coins', c: [4, 7], w: 22, note: 'Silber glänzt auch schön.' },
-  { k: 'galleone', t: 'Ein Häufchen Galleonen', i: 'coins', c: [8, 12], w: 16, note: 'Gold! Mein Lieblingsgold!' },
+  { k: 'galleone', t: 'Ein Häufchen Galleonen', i: 'coins', c: [8, 12], w: 16, note: 'Gold! Und wie das funkelt!' },
   { k: 'ring', t: 'Ein funkelnder Ring', i: 'ring', c: [5, 8], w: 8, item: 1, note: 'Ob den jemand vermisst? Egal, der glänzt!' },
   { k: 'uhr', t: 'Eine goldene Taschenuhr', i: 'watch', c: [5, 8], w: 7, item: 1, note: 'Tickt noch. Und glänzt. Hauptsache, sie glänzt.' },
-  { k: 'karte', t: 'Eine seltene Schokofroschkarte', i: 'card', c: [3, 6], w: 7, item: 1, note: 'Ausgerechnet die seltene! Das Bild ist gerade weggelaufen.' },
+  { k: 'karte', t: 'Eine seltene Schokofroschkarte', i: 'card', c: [3, 6], w: 7, item: 1, note: 'Die hat noch keiner! Nur das Bild ist gerade weggelaufen.' },
   { k: 'erinnermich', t: 'Ein Erinnermich', i: 'orb', c: [4, 7], w: 6, item: 1, note: 'Der Rauch ist rot. Hast du etwa was vergessen?' },
   { k: 'diamant', t: 'Ein gelber Diamant aus dem Hufflepuff-Stundenglas', i: 'gem', c: [6, 9], w: 5, item: 1, note: 'Zehn Punkte für Hufflepuff!' },
   { k: 'zeitumkehrer', t: 'Ein Zeitumkehrer', i: 'hourglass', c: [8, 12], w: 2, item: 1, note: 'Nur ganz kurz ausgeliehen. Ehrenwort.' },
   { k: 'schnatz', t: 'Ein Goldener Schnatz!', i: 'snitch', c: [15, 25], w: 2, item: 1, note: 'Gefangen! Beim Quidditch wären das 150 Punkte.' }
 ];
 
+const VN = { ring: 'Ring', uhr: 'Taschenuhr', karte: 'Schokofroschkarte', erinnermich: 'Erinnermich', diamant: 'Gelber Diamant', zeitumkehrer: 'Zeitumkehrer', schnatz: 'Goldener Schnatz' };
 const ACH = [
   { id: 'name', t: 'Der Brief ist angekommen', d: 'Dein Tierwesen getauft', ok: s => !!s.name },
   { id: 'feed1', t: 'Willkommensfestessen', d: 'Zum ersten Mal gefüttert', ok: s => s.n.feed >= 1 },
@@ -959,15 +962,15 @@ const ACH = [
   { id: 'bath1', t: 'Ratzeputz!', d: 'Zum ersten Mal gebadet', ok: s => s.n.bath >= 1 },
   { id: 'bath5', t: 'Bad der Vertrauensschüler', d: '5-mal gebadet', ok: s => s.n.bath >= 5, p: s => [s.n.bath, 5] },
   { id: 'hunt1', t: 'Glitzer, Glitzer!', d: 'Die erste Schatzsuche', ok: s => s.n.hunt >= 1 },
-  { id: 'coins', t: 'Ein eigenes Verlies bei Gringotts', d: '100 Galleonen gesammelt', ok: s => s.coins >= 100, p: s => [s.coins, 100] },
+  { id: 'coins', t: 'Ein eigenes Verlies bei Gringotts', d: '100 Galleonen angespart', ok: s => s.coins >= 100, p: s => [s.coins, 100] },
   { id: 'pet20', t: 'Weich wie ein Knuddelmuff', d: '20-mal gestreichelt', ok: s => s.n.pet >= 20, p: s => [s.n.pet, 20] },
   { id: 'felix', t: 'Felix Felicis', d: 'Alle Werte gleichzeitig über 80 %', ok: s => KEYS.every(k => s.s[k] > 80) },
   { id: 'night', t: 'Nachts im Schloss unterwegs', d: 'Dein schlafendes Tierwesen nachts besucht', ok: s => s.nightSeen },
   { id: 'day', t: 'Treu wie ein Hufflepuff', d: 'Insgesamt 24 Stunden lang glücklich', ok: s => s.happyMs >= 24 * H, p: s => [Math.floor(s.happyMs / H), 24] },
   { id: 'shop1', t: 'Schick wie zum Weihnachtsball', d: 'Das erste Zubehör bei Madam Malkins gekauft', ok: s => Object.keys(s.owned || {}).length >= 1 },
   { id: 'word1', t: 'Klug wie ein Ravenclaw', d: 'Das erste Zauberwort erraten', ok: s => (s.word && s.word.won) >= 1 },
-  { id: 'letter', t: 'Der versiegelte Brief', d: 'Einen ganz besonderen Schatz ausgegraben', ok: s => s.special },
-  { id: 'game50', t: 'Talent zum Sucher', d: 'Im Minispiel 50 Punkte geschafft', ok: s => s.best >= 50 },
+  { id: 'letter', t: 'Der versiegelte Brief', d: 'Einen ganz besonderen Schatz gefunden', ok: s => s.special },
+  { id: 'game50', t: 'Das Zeug zum Sucher', d: 'Im Minispiel 50 Punkte geschafft', ok: s => s.best >= 50 },
   { id: 'game150', t: 'Ohnegleichen!', d: 'Im Minispiel 150 Punkte geschafft', ok: s => s.best >= 150 }
 ];
 const TROPHY = 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4';
@@ -1183,7 +1186,7 @@ function checkAch() {
     setTimeout(async () => {
       const GM = GAME();
       SFX.tada();
-      const i = await modal(`<div class="gicon"><svg viewBox="0 0 24 24">${GM.icon}</svg></div><h2 class="ctr">${GM.unlockH}</h2><p>Du hast ${CFG.unlockAt} Erfolge gesammelt. ${esc(fmt(GM.unlockP))}</p><p><b>Neu: ${GM.title}.</b> Ab jetzt jederzeit über den Knopf „${GM.btn}“.</p>`, ['Jetzt spielen', 'Später']);
+      const i = await modal(`<div class="gicon"><svg viewBox="0 0 24 24">${GM.icon}</svg></div><h2 class="ctr">${GM.unlockH}</h2><p>Du hast ${CFG.unlockAt} Erfolge gesammelt. ${esc(fmt(GM.unlockP))}</p><p>Das Minispiel <b>„${GM.title}“</b> ist freigeschaltet. Du findest es ab jetzt unten unter „${GM.btn.replace(/\u00AD/g, '')}“.</p>`, ['Jetzt spielen', 'Später']);
       if (i === 0) gameShow();
     }, 1800);
   }
@@ -1218,7 +1221,8 @@ function render() {
   $('icoNox').style.display = st.sleep ? 'none' : '';
   $('icoLumos').style.display = st.sleep ? '' : 'none';
   const u = unlocked();
-  $('gameL').textContent = u ? GAME().btn : `noch ${CFG.unlockAt - achCount()}`;
+  const left = CFG.unlockAt - achCount();
+  $('gameL').textContent = u ? GAME().btn : `Noch ${left} ${left === 1 ? 'Erfolg' : 'Erfolge'}`;
   $('icoGame').style.display = u ? '' : 'none';
   $('icoLock').style.display = u ? 'none' : '';
   const off = !st.name || !!st.hunt || st.sleep;
@@ -1285,13 +1289,16 @@ const ACC = {
     svg: `<path d="M-34 -150C-30 -178 -6 -200 18 -204C30 -206 41 -200 45 -191C31 -196 19 -188 15 -176C11 -165 22 -156 34 -150Z" fill="#d8332f" ${O}/><path d="M-24 -168C-16 -185 0 -195 14 -198" stroke="#ff8a7e" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/><rect x="-42" y="-161" width="84" height="16" rx="8" fill="#fbf5e6" ${O}/><circle cx="46" cy="-190" r="8.5" fill="#fbf5e6" ${O}/>` },
   geweih: { slot: 'head', price: 18, s: 'Geweih', name: 'Rentiergeweih', desc: 'Weihnachtlich und ein bisschen albern.', ib: '-60 -200 120 72',
     svg: `<path d="M-46 -132C-34 -160 34 -160 46 -132" stroke="#1d171f" stroke-width="8.5" fill="none" stroke-linecap="round"/><path d="M-46 -132C-34 -160 34 -160 46 -132" stroke="#c0392b" stroke-width="4.5" fill="none" stroke-linecap="round"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-26 -150C-30 -164 -36 -174 -44 -186M-33 -167C-42 -168 -48 -173 -52 -180M-38 -176C-37 -184 -34 -189 -29 -193M26 -150C30 -164 36 -174 44 -186M33 -167C42 -168 48 -173 52 -180M38 -176C37 -184 34 -189 29 -193" stroke="#1d171f" stroke-width="8.5"/><path d="M-26 -150C-30 -164 -36 -174 -44 -186M-33 -167C-42 -168 -48 -173 -52 -180M-38 -176C-37 -184 -34 -189 -29 -193M26 -150C30 -164 36 -174 44 -186M33 -167C42 -168 48 -173 52 -180M38 -176C37 -184 34 -189 29 -193" stroke="#b07a3c" stroke-width="4.5"/></g>` },
-  brille: { slot: 'face', price: 22, s: 'Brille', name: 'Runde Brille', desc: 'Sieht sehr belesen aus.', ib: '-58 -126 116 44',
+  brille: { slot: 'face', price: 22, s: 'Brille', name: 'Runde Brille', desc: 'Ganz wie die von Harry.', ib: '-58 -126 116 44',
     svg: `<g fill="#fff" opacity=".1"><circle cx="-24" cy="-103" r="15"/><circle cx="24" cy="-103" r="15"/></g><g fill="none" stroke-linecap="round"><path d="M-8 -106Q0 -112 8 -106M-41 -106L-53 -110M41 -106L53 -110" stroke="#1d171f" stroke-width="5"/><circle cx="-24" cy="-103" r="17" stroke="#1d171f" stroke-width="5"/><circle cx="24" cy="-103" r="17" stroke="#1d171f" stroke-width="5"/><path d="M-8 -106Q0 -112 8 -106M-41 -106L-53 -110M41 -106L53 -110" stroke="#d9a21f" stroke-width="2.4"/><circle cx="-24" cy="-103" r="17" stroke="#d9a21f" stroke-width="2.4"/><circle cx="24" cy="-103" r="17" stroke="#d9a21f" stroke-width="2.4"/></g>` },
   hut: { slot: 'head', price: 30, s: 'Zaubererhut', name: 'Zaubererhut', desc: 'Mit funkelnden Sternen.', ib: '-52 -228 104 92',
     svg: `<path d="M-28 -150C-22 -178 -8 -204 8 -222C12 -208 20 -190 28 -150Z" fill="#3b2f6b" ${O}/><path d="M-25 -164h50" stroke="#d9a21f" stroke-width="6"/><ellipse cx="0" cy="-150" rx="48" ry="10" fill="#3b2f6b" ${O}/><g fill="#ffd65a"><path d="M-6 -188l2 5 5 .5-4 3 1.5 5-4.5-3-4.5 3 1.5-5-4-3 5-.5z"/><circle cx="11" cy="-178" r="2"/><circle cx="3" cy="-204" r="1.6"/></g>` },
-  krone: { slot: 'head', price: 45, s: 'Krönchen', name: 'Goldkrönchen', desc: 'Für echte Schatzhüter.', ib: '-34 -186 68 44',
+  krone: { slot: 'head', price: 45, s: 'Krönchen', name: 'Goldkrönchen', desc: 'Für kleine Majestäten.', ib: '-34 -186 68 44',
     svg: `<path d="M-24 -147L-27 -172L-13 -160L0 -178L13 -160L27 -172L24 -147Z" fill="url(#goldG)" ${O}/><circle cx="0" cy="-156" r="4" fill="#e2455f" stroke="#1d171f" stroke-width="1.5"/><circle cx="-14" cy="-153" r="2.6" fill="#8fd3ff"/><circle cx="14" cy="-153" r="2.6" fill="#8fd3ff"/><g fill="#fff3b0"><circle cx="-27" cy="-173" r="3"/><circle cx="0" cy="-179" r="3"/><circle cx="27" cy="-173" r="3"/></g>` }
 };
+const gal = n => n + (n === 1 ? ' Galleone' : ' Galleonen');
+const WEAR_VERB = { schleife: ['Anstecken', 'Abnehmen', 'Angesteckt'], fliege: ['Umbinden', 'Abnehmen', 'Umgebunden'], schal: ['Umbinden', 'Abnehmen', 'Umgebunden'] };
+const wv = k => WEAR_VERB[k] || ['Aufsetzen', 'Absetzen', 'Aufgesetzt'];
 const COIN_ICO = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f2c230" stroke="#b9850f" stroke-width="1.6"/><path d="M15 9.7A3.5 3.5 0 1 0 15.4 13H12" stroke="#15110c" stroke-width="2" fill="none"/></svg>';
 function applyWear() {
   for (const id of ['accHead', 'accNeck', 'accFace']) { const e = document.getElementById(id); if (e) e.remove(); }
@@ -1314,11 +1321,12 @@ let shopSel = null, shopDirty = false;
 function shopHtml() {
   const a = ACC[shopSel], owned = !!st.owned[shopSel], worn = st.wear[a.slot] === shopSel, poor = !owned && st.coins < a.price;
   const preview = { ...st.wear }; preview[a.slot] = shopSel;
-  const btn = owned ? (worn ? 'Ausziehen' : 'Anziehen') : poor ? `Noch ${a.price - st.coins} Galleonen` : `Kaufen für ${a.price}`;
+  const vb = wv(shopSel), miss = a.price - st.coins;
+  const btn = owned ? (worn ? vb[1] : vb[0]) : 'Kaufen';
   return `<div class="shopHead"><h2>Madam Malkins</h2><span class="bal">${COIN_ICO}<b>${st.coins}</b></span></div>
 <p class="sub">Anzüge für alle Gelegenheiten – jetzt auch für Tierwesen.</p>
-<div class="shopTop"><svg class="mann" viewBox="-74 -232 148 238">${dressedMarkup(st.kind, preview)}</svg><div class="shopInfo"><b>${a.name}</b><p>${a.desc}${owned ? '' : ` ${a.price} Galleonen.`}</p><button class="btn${poor ? ' ghost' : ''}" data-sb="1" id="shopBtn">${btn}</button>${poor ? '<p class="hint">Schatzsuche und Minispiel bringen Galleonen.</p>' : ''}</div></div>
-<div class="shopGrid">${Object.entries(ACC).map(([k, x]) => { const o = !!st.owned[k], w = st.wear[x.slot] === k; return `<button class="it${k === shopSel ? ' sel' : ''}${w ? ' worn' : ''}${!o && st.coins < x.price ? ' poor' : ''}" data-s="${k}" aria-label="${x.name}"><svg viewBox="${x.ib}">${x.svg}</svg><b>${x.s}</b>${o ? `<span class="stt">${w ? 'Angezogen' : 'Im Schrank'}</span>` : `<span class="pr"><i></i>${x.price}</span>`}</button>`; }).join('')}</div>`;
+<div class="shopTop"><svg class="mann" viewBox="-74 -232 148 238">${dressedMarkup(st.kind, preview)}</svg><div class="shopInfo"><b>${a.name}</b><p>${a.desc}</p>${owned ? '' : `<p class="pz">${gal(a.price)}</p>`}<button class="btn${poor ? ' ghost' : ''}" data-sb="1" id="shopBtn">${btn}</button>${poor ? `<p class="hint">Dir ${miss === 1 ? 'fehlt' : 'fehlen'} noch ${gal(miss)}. Schatzsuche und Minispiel bringen neue.</p>` : ''}</div></div>
+<div class="shopGrid">${Object.entries(ACC).map(([k, x]) => { const o = !!st.owned[k], w = st.wear[x.slot] === k; return `<button class="it${k === shopSel ? ' sel' : ''}${w ? ' worn' : ''}${!o && st.coins < x.price ? ' poor' : ''}" data-s="${k}" aria-label="${x.name}"><svg viewBox="${x.ib}">${x.svg}</svg><b>${x.s}</b>${o ? `<span class="stt">${w ? wv(k)[2] : 'Im Schrank'}</span>` : `<span class="pr"><i></i>${x.price}</span>`}</button>`; }).join('')}</div>`;
 }
 function shopRender() { const c = $('card'), y = c.scrollTop; $('mBody').innerHTML = '<div class="grab"></div>' + shopHtml(); c.scrollTop = y; }
 function shopAction() {
@@ -1383,7 +1391,7 @@ function grantWord() {
 function wordStatus() {
   if (wordReady()) return 'Ein Rätsel wartet auf dich';
   if (Date.now() >= WORD_END) return 'Neue Rätsel gab es bis zum 25. Dezember';
-  return `${st.word.won} gelöst · ein neues nach dem nächsten Minispiel`;
+  return `${st.word.won} gelöst · das nächste nach einem Minispiel`;
 }
 function wordEval(guess, word) {
   const res = Array(word.length).fill('a'), rest = {};
@@ -1404,10 +1412,10 @@ function wordHtml() {
   if (P.done) msg = (P.won ? `<p class="wmsg win">Ausgezeichnet! Das Zauberwort war <b>${P.w}</b>. +${P.rew} Galleonen</p>` : `<p class="wmsg">Das Zauberwort war <b>${P.w}</b>. Beim nächsten Mal klappt’s!</p>`)
     + `<p class="wrule">${st.word.avail > 0 ? 'Ein weiteres Rätsel wartet schon auf dich.' : Date.now() >= WORD_END ? 'Das war eines der letzten Zauberwort-Rätsel.' : 'Das nächste Rätsel gibt es nach einem Minispiel, höchstens eins pro Stunde.'}</p>`;
   else if (wordMsg) msg = `<p class="wmsg">${wordMsg}</p>`;
-  else if (!P.g.length) msg = '<p class="wrule">6 Versuche · <i class="c">Grün</i> richtig · <i class="p">Gelb</i> woanders · <i class="a">Grau</i> fehlt</p>';
+  else if (!P.g.length) msg = '<p class="wrule"><span class="np"><i class="c">Grün</i> richtig</span> · <span class="np"><i class="p">Gelb</i> an anderer Stelle</span> · <span class="np"><i class="a">Grau</i> nicht im Wort</span></p>';
   const key = k => `<button class="ky ${ks[k] || ''}" data-k="${k}">${k}</button>`;
   const kb = P.done ? (st.word.avail > 0 ? '<div class="mBtns"><button class="btn" data-k="NEXT">Nächstes Rätsel</button></div>' : '')
-    : `<div class="kb"><div class="kr">${[...KB[0]].map(key).join('')}</div><div class="kr">${[...KB[1]].map(key).join('')}</div><div class="kr k3"><button class="ky wide" data-k="ENTER">Prüfen</button>${[...KB[2]].map(key).join('')}<button class="ky wide" data-k="DEL" aria-label="Buchstaben löschen"><svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6zM12 9l5 6M17 9l-5 6"/></svg></button></div></div>`;
+    : `<div class="kb"><div class="kr">${[...KB[0]].map(key).join('')}</div><div class="kr">${[...KB[1]].map(key).join('')}</div><div class="kr k3"><button class="ky wide" data-k="ENTER">Prüfen</button>${[...KB[2]].map(key).join('')}<button class="ky wide" data-k="DEL" aria-label="Letzten Buchstaben löschen"><svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6zM12 9l5 6M17 9l-5 6"/></svg></button></div></div>`;
   return `<div class="whead"><div><h2>Zauberwort</h2><span class="wsub">${P.cat} · ${n} Buchstaben</span></div><button class="wx" data-v="close" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wgrid" style="--n:${n}">${rows.join('')}</div>${msg}${kb}`;
 }
 function wordRender() {
@@ -1503,14 +1511,14 @@ ${st.special ? `<button class="row" data-v="letter">${ri(IC.letter)}<span>Den ve
 function help() {
   const K = KIND(), n = esc(st.name || cap(K.dein));
   modal(`<h2>So funktioniert’s</h2><ul class="help">
-<li>${ri(IC.heart)}<div><b>Pflege</b><span>Bauch, Glanz, Freude und Energie sinken mit der Zeit, auch wenn die App geschlossen ist. Schau also ab und zu vorbei.</span></div></li>
+<li>${ri(IC.heart)}<div><b>Pflege</b><span>Bauch, Glanz, Freude und Energie sinken mit der Zeit, auch wenn die App geschlossen ist. Schau also ab und zu vorbei. Keine Sorge: Mehr als ein bisschen traurig wird ${n} nie.</span></div></li>
 <li>${ri(IC.moon)}<div><b>Nachtruhe</b><span>Zwischen 23 und 7 Uhr schläft ${n}. Mit „Nox“ legst du ${K.ihn} auch tagsüber schlafen, mit „Lumos“ weckst du ${K.ihn}.</span></div></li>
 <li>${ri(IC.hand)}<div><b>Streicheln</b><span>Tippe ${n} einfach an. Das gibt Freude und Herzchen.</span></div></li>
 <li>${ri(IC.shovel)}<div><b>Schatzsuche</b><span>Dauert ein paar Minuten und bringt Galleonen und Schätze für die Schatzkammer.</span></div></li>
 <li>${ri(IC.shop)}<div><b>Madam Malkins</b><span>Tippe oben auf deine Galleonen. Im Laden gibt es Mützen, Schals, eine Brille und mehr zum Anziehen.</span></div></li>
 ${wordUnlocked() ? `<li>${ri(IC_SCROLL)}<div><b>Zauberwort</b><span>Nach jedem beendeten Minispiel gibt es ein Wort-Rätsel mit Begriffen aus der Zauberwelt. Höchstens eins pro Stunde, bis zum 25. Dezember.</span></div></li>` : ''}
-<li>${ri(TROPHY)}<div><b>Erfolge</b><span>Ab ${CFG.unlockAt} Erfolgen wird das Minispiel „${GAME().title}“ freigeschaltet.</span></div></li>
-<li>${ri(IC.phone)}<div><b>Als App</b><span>Im Browser-Menü „Zum Startbildschirm hinzufügen“ wählen. Dann wohnt ${n} direkt auf deinem Handy.</span></div></li>
+<li>${ri(TROPHY)}<div><b>Erfolge</b><span>Mit ${CFG.unlockAt} Erfolgen schaltest du das Minispiel „${GAME().title}“ frei.</span></div></li>
+<li>${ri(IC.phone)}<div><b>Als App</b><span>Wähle im Browser-Menü „Zum Startbildschirm hinzufügen“. Dann wohnt ${n} direkt auf deinem Handy.</span></div></li>
 </ul>`, ['Alles klar'], 'sheet');
 }
 
@@ -1652,7 +1660,7 @@ async function huntBack() {
   deltas(before);
   say(pick(LN.huntBack), 3000);
   SFX.tada(); buzz(25);
-  await modal(`<div class="find"><div class="burst"><svg viewBox="0 0 64 64"><use href="#i-${f.i}"/></svg></div><p class="sub kicker">${esc(st.name)} hat etwas gefunden!</p><h2>${esc(f.t)}</h2><p>${esc(fmt(f.note))}</p>${coins ? `<p class="gain">+${coins} Galleonen</p>` : ''}${isNew ? '<p><span class="newitem">Neu in deiner Schatzkammer</span></p>' : ''}<p class="sub">${esc(fmt(KIND().dirty))}</p></div>`, [special ? 'Brief öffnen' : 'In den Beutel damit!']);
+  await modal(`<div class="find"><div class="burst"><svg viewBox="0 0 64 64"><use href="#i-${f.i}"/></svg></div><p class="sub kicker">${esc(st.name)} hat etwas gefunden!</p><h2>${esc(f.t)}</h2><p>${esc(fmt(f.note))}</p>${coins ? `<p class="gain">+${coins} Galleonen</p>` : ''}${isNew ? '<p><span class="newitem">Neu in deiner Schatzkammer</span></p>' : ''}<p class="sub">${esc(fmt(KIND().dirty))}</p></div>`, [special ? 'Brief öffnen' : `Danke, ${esc(st.name)}!`]);
   flushCoins();
   if (special) await modal(letterHtml(), ['♥ Schließen']);
   busy = false;
@@ -1695,15 +1703,15 @@ function achHtml() {
   const donut = `<svg class="donut" viewBox="0 0 76 76"><circle cx="38" cy="38" r="${R}" fill="none" stroke="#0000001a" stroke-width="8"/><circle cx="38" cy="38" r="${R}" fill="none" stroke="#e9b324" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C * c / T).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 38 38)"/><text x="38" y="44" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="18" fill="#15110c">${c}/${T}</text></svg>`;
   const li = a => { const g = !!st.ach[a.id], p = !g && a.p ? a.p(st) : null; return `<li class="${g ? 'got' : ''}"><svg viewBox="0 0 24 24"><path d="${g ? TROPHY : LOCK}"/></svg><div><b>${a.t}</b><span>${a.d}</span>${p ? `<span class="bar2"><i style="width:${Math.min(100, p[0] / p[1] * 100).toFixed(0)}%"></i></span><span class="pv">${Math.min(p[0], p[1])} von ${p[1]}</span>` : ''}</div></li>`; };
   const treasures = FINDS.filter(f => f.item), found = treasures.filter(f => st.items[f.k]).length;
-  return `<div class="achHead">${donut}<div><b>Erfolge</b><span>${left ? `Noch ${left} bis zum Minispiel „${GM.title}“` : `„${GM.title}“ ist freigeschaltet`}</span></div></div>
+  return `<div class="achHead">${donut}<div><b>Erfolge</b><span>${left ? `Noch ${left} ${left === 1 ? 'Erfolg' : 'Erfolge'} bis zum Minispiel „${GM.title}“` : `„${GM.title}“ ist freigeschaltet`}</span></div></div>
 <ul class="ach">${ACH.filter(a => st.ach[a.id]).map(li).join('')}${ACH.filter(a => !st.ach[a.id]).map(li).join('')}</ul>
 <div class="secHead"><h3>Schatzkammer</h3><span>${found} von ${treasures.length}</span></div>
-<div class="vault">${treasures.map(f => { const n = st.items[f.k]; return `<div class="${n ? '' : 'lock'}"><svg viewBox="0 0 64 64"><use href="#i-${f.i}"/></svg>${n ? esc(f.t.replace(/^(Ein|Eine) /, '').replace('!', '')) + (n > 1 ? ` ×${n}` : '') : '???'}</div>`; }).join('')}</div>
+<div class="vault">${treasures.map(f => { const n = st.items[f.k]; return `<div class="${n ? '' : 'lock'}"><svg viewBox="0 0 64 64"><use href="#i-${f.i}"/></svg>${n ? esc(VN[f.k] || f.t) + (n > 1 ? ` ×${n}` : '') : '???'}</div>`; }).join('')}</div>
 ${st.special ? '<div class="mBtns"><button class="btn ghost" data-v="letter">Den versiegelten Brief noch einmal lesen</button></div>' : ''}`;
 }
 
 async function intro() {
-  await modal(`<p class="sub">Eine Eule klopft ans Fenster und lässt einen Brief fallen …</p><div class="lhead">${SEAL}<div><b>Zaubereiministerium</b><span>Abteilung zur Führung und Aufsicht magischer Geschöpfe</span></div></div>
+  await modal(`<p class="sub">Eine Eule klopft ans Fenster und lässt einen Brief fallen …</p><div class="lhead">${SEAL}<div><b>Zaubereiministerium</b><span>Abteilung zur Führung und Aufsicht Magischer Geschöpfe</span></div></div>
 <p class="lt">Sehr geehrte ${esc(CFG.owner)},
 
 wir freuen uns, Ihnen mitteilen zu können, dass Sie als Hüterin eines jungen magischen Tierwesens ausgewählt wurden. Es wurde dem Haus Hufflepuff zugeteilt und wohnt ab sofort im Gemeinschaftsraum, gleich neben der Küche.
@@ -1711,7 +1719,7 @@ wir freuen uns, Ihnen mitteilen zu können, dass Sie als Hüterin eines jungen m
 Bitte beachten Sie: Ihr Tierwesen möchte regelmäßig gefüttert, gebadet und gestreichelt werden. Schicken Sie es ab und zu auf Schatzsuche und bewahren Sie Ihren Schmuck gut auf, vor allem, falls Sie sich für einen Niffler entscheiden.
 
 Mit freundlichen Grüßen
-Abteilung zur Führung und Aufsicht magischer Geschöpfe</p><p class="ps">PS: Frohen vierten Advent!</p>`, ['Weiter']);
+i. A. Newt Scamander</p><p class="ps">PS: Frohen vierten Advent!</p>`, ['Weiter']);
   let kind;
   while (!KINDS[kind]) kind = await modal(`<h2>Wähle dein Tierwesen</h2><p class="sub">Wer soll bei dir im Gemeinschaftsraum einziehen?</p><div class="pick">${Object.keys(KINDS).map(k => `<button data-v="${k}"><svg viewBox="${KINDS[k].vb.join(' ')}">${creatureMarkup(k)}</svg><div><b>${KINDS[k].label}</b><span>${KINDS[k].desc}</span></div></button>`).join('')}</div>`);
   st.kind = kind;
@@ -1732,7 +1740,7 @@ Abteilung zur Führung und Aufsicht magischer Geschöpfe</p><p class="ps">PS: Fr
   say(`*Plopp!* Hallo ${CFG.owner}! Ich bin ${st.name}. ${K.hello}`, 6500);
   checkAch();
   nextIdle = Date.now() + 7000;
-  setTimeout(() => { if (!busy && !modalOpen()) say('Tipp: Tippe mich an, dann freue ich mich! Unten findest du alles, was ich brauche.', 6500); }, 7600);
+  setTimeout(() => { if (!busy && !modalOpen()) say('Tipp mich ruhig mal an, das mag ich! Und unten findest du alles, was ich brauche.', 6500); }, 7600);
 }
 
 /* ============ Minispiele ============ */
@@ -1783,7 +1791,7 @@ const GAMES = {
     icon: '<circle cx="12" cy="12" r="8.5"/><path d="M15.2 9.3A3.8 3.8 0 1 0 15.6 13H12"/>',
     teaser: 'dann zeig ich dir einen Geheimgang …',
     unlockH: 'Ein Geheimgang hat sich geöffnet!', unlockP: '{n} hat einen geheimen Weg bis in die Verliese von Gringotts entdeckt.',
-    intro: n => `${n} hat einen Geheimgang in die Verliese entdeckt! Wisch nach links und rechts und fang so viele Münzen wie möglich. Aber Vorsicht vor den Stinkbomben aus Zonkos Scherzartikelladen: Nach drei Treffern schnappen die Kobolde ${n}.`,
+    intro: n => `${n} hat einen Geheimgang in die Verliese entdeckt! Zieh den Finger nach links und rechts und fang so viele Münzen wie möglich. Aber Vorsicht vor den Stinkbomben aus Zonkos Scherzartikelladen: Nach drei Treffern schnappen die Kobolde ${n}.`,
     legend: '<ul class="legend"><li><i style="background:#c47a45"></i>Knut: 1</li><li><i style="background:#c9ced6"></i>Sickel: 2</li><li><i style="background:#e8b84a"></i>Galleone: 3</li><li><i style="background:#ffe27a;box-shadow:inset 0 0 0 1.5px #a87a0c"></i>Diamant: 5</li><li><i style="background:#faf6ea;box-shadow:inset 0 0 0 4px #e8b84a"></i>Schnatz: 10</li><li><i style="background:#5d7d22"></i>Stinkbombe!</li></ul>',
     lose: n => `Die Kobolde haben ${n} erwischt!`, rec: n => `Die Kobolde haben ${n} zwar geschnappt, aber was für eine Beute!`,
     pause: n => `${n} wartet mucksmäuschenstill im Verlies.`,
@@ -1803,18 +1811,19 @@ const GAMES = {
   },
   phoenix: {
     medals: [20, 50, 100],
-    title: 'Quidditch-Flugstunde', btn: 'Flugstunde', spell: 'Wingardium Leviosa!',
+    title: 'Quidditch-Flugstunde', btn: 'Flug\u00ADstunde', spell: 'Wingardium Leviosa!',
     icon: '<ellipse cx="12" cy="8.5" rx="5" ry="5.5"/><path d="M12 14v7M8.5 21h7"/>',
     teaser: 'dann gehen wir zusammen zur Flugstunde …',
-    unlockH: 'Bereit für die Flugstunde!', unlockP: '{n} ist bereit für die erste Quidditch-Flugstunde.',
-    intro: n => `Tippe, damit ${n} mit den Flügeln schlägt, und flieg durch die goldenen Quidditch-Ringe. Unterwegs gibt es Funken zu sammeln. Wer einen Ring verpasst oder auf den Boden plumpst, verliert ein Herz.`,
-    legend: '<ul class="legend"><li><i style="background:#fbf5e6;box-shadow:inset 0 0 0 4px #e8b84a"></i>Ring: 5</li><li><i style="background:#ffd24a"></i>Funke: 1</li></ul>',
+    unlockH: 'Auf zur Flugstunde!', unlockP: '{n} darf zum ersten Mal mit aufs Quidditch-Feld.',
+    intro: n => `Tippe, damit ${n} mit den Flügeln schlägt, und lotse ihn durch die goldenen Quidditch-Ringe. Unterwegs gibt es Lichtkugeln zu sammeln. Verpasst ${n} einen Ring oder plumpst auf den Boden, geht ein Herz verloren.`,
+    legend: '<ul class="legend"><li><i style="background:#fbf5e6;box-shadow:inset 0 0 0 4px #e8b84a"></i>Ring: 5</li><li><i style="background:#ffd24a"></i>Lichtkugel: 1</li></ul>',
     lose: () => 'Bruchlandung!', rec: n => `${n} fliegt schon fast wie ein Sucher!`,
     pause: n => `${n} wartet auf einem Torring.`,
     init: flyInit, update: flyUpdate, draw: flyDraw, down: flyDown
   }
 };
 const GAME = () => GAMES[st.kind] || GAMES.niffler;
+const pts = n => n + (n === 1 ? ' Punkt' : ' Punkte');
 
 function gameShow() {
   if (!st.name) return;
@@ -1831,13 +1840,13 @@ function gameShow() {
 function gPanel(kind, r) {
   const n = esc(st.name), GM = GAME();
   let h = '';
-  if (kind === 'start') h = `<div class="gicon"><svg viewBox="0 0 24 24">${GM.icon}</svg></div><h2 class="ctr">${GM.title}</h2><p>${GM.intro(n)}</p>${GM.legend}<p class="sub">Rekord: ${st.best} Punkte</p><div class="mBtns"><button class="btn" data-g="go">${GM.spell}</button><button class="btn ghost" data-g="back">Zurück</button></div>`;
-  else if (kind === 'over') { const m = GM.medals, tier = r.sc >= m[2] ? ['gold', 'Gold'] : r.sc >= m[1] ? ['silber', 'Silber'] : r.sc >= m[0] ? ['bronze', 'Bronze'] : null; h = `<h2 class="ctr">${r.rec ? 'Neuer Rekord!' : tier ? 'Gut gemacht!' : GM.lose(n)}</h2>${tier ? `<div class="medal ${tier[0]}">★</div><p class="ctr mlabel">${tier[1]}-Medaille</p>` : ''}<p class="big ctr" id="gCount">0 Punkte</p><p class="ctr">${r.rec ? `<span class="recbadge">Neuer Rekord</span> ${GM.rec(n)}` : `Rekord: ${st.best} Punkte`}</p>`; h += `${r.rew ? `<p class="gain ctr">+${r.rew} ${r.rew === 1 ? 'Galleone' : 'Galleonen'}</p>` : ''}${r.wr === 'new' ? '<p class="wnew">Neues Zauberwort-Rätsel freigeschaltet!</p>' : r.wr === 'wait' && !wordReady() ? `<p class="sub ctr">Das nächste Zauberwort-Rätsel gibt es ab ${nextHourLabel()}.</p>` : ''}<div class="mBtns">${wordReady() ? '<button class="btn" data-g="word">Zum Zauberwort</button><button class="btn ghost" data-g="go">Noch einmal</button>' : '<button class="btn" data-g="go">Noch einmal</button>'}<button class="btn ghost" data-g="back">Zurück zu ${n}</button></div>`; }
-  else h = `<h2>Pause</h2><p>${GM.pause(n)}</p><div class="mBtns"><button class="btn" data-g="resume">Weiter</button><button class="btn ghost" data-g="back">Aufhören</button></div>`;
+  if (kind === 'start') h = `<div class="gicon"><svg viewBox="0 0 24 24">${GM.icon}</svg></div><h2 class="ctr">${GM.title}</h2><p>${GM.intro(n)}</p>${GM.legend}<p class="sub">${st.best ? 'Rekord: ' + pts(st.best) : 'Noch kein Rekord'}</p><div class="mBtns"><button class="btn" data-g="go">${GM.spell}</button><button class="btn ghost" data-g="back">Zurück</button></div>`;
+  else if (kind === 'over') { const m = GM.medals, tier = r.sc >= m[2] ? ['gold', 'Gold'] : r.sc >= m[1] ? ['silber', 'Silber'] : r.sc >= m[0] ? ['bronze', 'Bronze'] : null; h = `<h2 class="ctr">${r.rec ? 'Neuer Rekord!' : tier ? 'Gut gemacht!' : GM.lose(n)}</h2>${tier ? `<div class="medal ${tier[0]}">★</div><p class="ctr mlabel">${tier[1]}medaille</p>` : ''}<p class="big ctr" id="gCount">0 Punkte</p><p class="ctr">${r.rec ? GM.rec(n) : 'Rekord: ' + pts(st.best)}</p>`; h += `${r.rew ? `<p class="gain ctr">+${r.rew} ${r.rew === 1 ? 'Galleone' : 'Galleonen'}</p>` : ''}${r.wr === 'new' ? '<p class="wnew">Neues Zauberwort-Rätsel freigeschaltet!</p>' : r.wr === 'wait' && !wordReady() ? `<p class="sub ctr">Das nächste Zauberwort-Rätsel gibt es ab ${nextHourLabel()}.</p>` : ''}<div class="mBtns">${wordReady() ? '<button class="btn" data-g="word">Zum Zauberwort</button><button class="btn ghost" data-g="go">Noch einmal</button>' : '<button class="btn" data-g="go">Noch einmal</button>'}<button class="btn ghost" data-g="back">Zurück zu ${n}</button></div>`; }
+  else h = `<h2>Pause</h2><p>${GM.pause(n)}</p><div class="mBtns"><button class="btn" data-g="resume">Weiter</button><button class="btn ghost" data-g="back">Beenden</button></div>`;
   const p = $('gPanel');
   p.innerHTML = `<div class="card">${h}</div>`;
   p.hidden = false;
-  if (kind === 'over') { const el = $('gCount'), t0 = performance.now(); const f = now => { const q = Math.min(1, (now - t0) / 900); if (el) el.textContent = Math.round(r.sc * (1 - (1 - q) ** 3)) + ' Punkte'; if (q < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  if (kind === 'over') { const el = $('gCount'), t0 = performance.now(); const f = now => { const q = Math.min(1, (now - t0) / 900); if (el) el.textContent = pts(Math.round(r.sc * (1 - (1 - q) ** 3))); if (q < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
 }
 $('gPanel').addEventListener('click', e => {
   const b = e.target.closest('[data-g]'); if (!b) return;
@@ -2054,7 +2063,7 @@ function danceDown(x, y) {
   danceLight(i, .25);
   if (i === G.seq[G.step]) {
     G.step++; G.score += 2; gPop(r.x + r.s / 2, r.y + r.s * .3, '+2', '#fff7c2');
-    if (G.step === G.seq.length) { setTimeout(SFX.ach, 250); G.phase = 'wait'; G.timer = .9; G.msg = pick(['Wunderbar!', 'Wie im Mondlicht!', 'Bravo!', 'Noch ein Schritt mehr …']); G.seq.push(Math.floor(Math.random() * 4)); }
+    if (G.step === G.seq.length) { setTimeout(SFX.ach, 250); G.phase = 'wait'; G.timer = .9; G.msg = pick(['Wunderbar!', 'Zauberhaft!', 'Bravo!', 'Noch ein Schritt mehr …']); G.seq.push(Math.floor(Math.random() * 4)); }
   } else {
     if (gHit(r.x + r.s / 2, r.y + r.s * .3, 'Hoppla!')) return;
     G.phase = 'wait'; G.timer = 1.2; G.msg = 'Noch mal von vorn …';

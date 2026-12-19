@@ -1,5 +1,5 @@
 // Offline-Unterstützung: Seite zuerst aus dem Netz (damit Updates ankommen), sonst aus dem Cache.
-const CACHE = 'niffler-v7';
+const CACHE = 'niffler-v8';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
