@@ -339,7 +339,7 @@ h1{font-size:27px;font-weight:800;line-height:1.05;color:var(--yel);margin:0;ove
 @keyframes load{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 .chip{position:relative}
 .chip .dot{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#ee4f3c;box-shadow:0 0 0 2px var(--ink);animation:pulse .8s ease-in-out infinite alternate}
-#accHead,#accFace{transition:opacity .3s}.a-bath #accHead,.a-bath #accFace{opacity:0}
+.acc-head,.acc-face{transition:opacity .3s}.a-bath .acc-head,.a-bath .acc-face{opacity:0}
 .shopHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
 .shopHead h2{margin:0}
 .bal{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--ink);color:var(--yel);font-weight:800;font-size:16px;flex:none}
@@ -437,6 +437,75 @@ h1{font-size:27px;font-weight:800;line-height:1.05;color:var(--yel);margin:0;ove
 @media (prefers-reduced-motion:reduce){.modal,.modal .card,.find .burst::before,#toast::after,.medal{animation:none!important}.tailSway,.crestFlick,.snow,.sway,.flame,.fire path,#nfBreath,.stat.low svg{animation:none}}
 @media (max-height:640px){#stats{margin:6px 0 6px;gap:4px 14px}.act{min-height:58px}h1{font-size:23px}#actions{margin-top:10px}}
 .wrule .np{white-space:nowrap}
+/* ---------- Finale ---------- */
+.gone{opacity:0}
+.cast .c-eyesHappy{opacity:0}.cast .c-blush{opacity:.6}
+.cast .c-eyesOpen,.cast .c-eyesHappy{transition:opacity .25s}
+.cast.joy .c-eyesOpen{opacity:0}.cast.joy .c-eyesHappy{opacity:1}
+.cast .c-head{transform-origin:var(--o-head)}
+.cast .c-armL{transform-origin:var(--o-armL)}.cast .c-armR{transform-origin:var(--o-armR)}
+.cast .c-eyesOpen{transform-origin:var(--o-eyesOpen);animation:cBlink 4.6s infinite;animation-delay:var(--bd,0s)}
+@keyframes cBlink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
+.cast{animation:breathe 3.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.cast.flap .c-armL{animation:flapL .14s infinite alternate}.cast.flap .c-armR{animation:flapR .14s infinite alternate}
+.cast.digs .c-armL{animation:pawL .16s infinite alternate}.cast.digs .c-armR{animation:pawR .16s .08s infinite alternate}
+.lamp .lb{fill:#6b6350;stroke:#1d171f;stroke-width:1.4;transition:fill .3s}
+.lamp .lg{opacity:0;transition:opacity .45s}
+.lamp.on .lb{fill:var(--c)}.lamp.on .lg{opacity:1}
+.twinkle .lamp.on .lg{animation:twk 1.7s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes twk{from{opacity:1}to{opacity:.35}}
+.star .halo{opacity:0;transition:opacity .8s}.star.lit .halo{opacity:1}
+.star .rays{animation:spin 24s linear infinite}
+.star .sb{fill:#a08a4c;transition:fill .8s}.star.gold .sb,.star.lit .sb{fill:url(#goldG)}
+.deco{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:50% 0}
+.decked .deco{opacity:1;transform:none;transition:transform .6s cubic-bezier(.2,1.6,.4,1) var(--d),opacity .2s var(--d)}
+#tree:not(.lit) .foliage{filter:brightness(.62) saturate(.7)}
+#visitor{opacity:0}
+#visitor[data-who=owl]{cursor:pointer}
+#owlBtn{left:12px;right:auto}
+#fin{position:fixed;inset:0;z-index:26;background:#0b0914;animation:fadeIn .6s}
+.fw{position:absolute;inset:0;margin:0 auto;max-width:57dvh;overflow:hidden}
+#fSvg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#fDark,#fDark2{pointer-events:none;transition:opacity 1.2s;opacity:0}
+#fDark.cozy{opacity:.34}#fDark.on{opacity:.62}#fDark2.on{opacity:.78}
+#fFlash{pointer-events:none;opacity:0}
+#fSay{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);min-height:96px;padding:14px 18px 16px;background:var(--ink);color:var(--linen);border:2px solid var(--yel);border-radius:22px;box-shadow:0 10px 34px #000a;display:grid;align-content:center;gap:2px;cursor:pointer;animation:popIn .35s cubic-bezier(.2,1.25,.4,1)}
+#fSay b{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:800;font-size:16px;color:var(--yel)}
+#fSay b:empty{display:none}
+#fSay p{margin:0;font-size:17px;font-weight:600;line-height:1.35;text-wrap:pretty}
+#fSay.narr p{font-style:italic;text-align:center;color:#e6d8b6}
+#fSay .btn{margin-top:10px;background:linear-gradient(#f7d04a,#eab525);color:var(--ink);box-shadow:inset 0 -3px 0 #b9850f}
+#fNext{position:absolute;right:16px;bottom:9px;border:7px solid transparent;border-top-color:var(--yel);border-bottom:0;animation:nxt .7s ease-in-out infinite alternate}
+@keyframes nxt{to{transform:translateY(4px)}}
+#fSay.task{cursor:default;pointer-events:none}#fSay.task #fNext,#fSay.ask #fNext{display:none}
+#fSay .pips{display:flex;gap:6px;justify-content:center;margin-top:8px}
+#fSay .pips i{width:12px;height:12px;border-radius:50%;background:#ffffff24;transition:background .2s,transform .2s}
+#fSay .pips i.on{background:var(--yel);transform:scale(1.15)}
+#fTitle{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 34px);margin:0;text-align:center;font-size:clamp(25px,7.6vw,34px);font-weight:900;line-height:1.05;color:var(--yel);text-shadow:0 3px 0 #15110c,0 0 26px #000c,0 0 60px #f2c23066;animation:popIn 1s cubic-bezier(.2,1.25,.4,1)}
+#fTitle span{display:block;font-size:1.55em}
+.fsnow{animation:fsnow linear infinite}
+@keyframes fsnow{from{transform:translate(0,-20px)}to{transform:translate(var(--sx),760px)}}
+.sing .fslot>g{animation:singS 1.08s ease-in-out infinite alternate}.sing .fslot:nth-child(2)>g{animation-delay:-1.08s}
+@keyframes singS{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-4px)}}
+.aim{animation:aim .7s ease-in-out infinite alternate}
+@keyframes aim{from{transform:scale(.85)}to{transform:scale(1.25)}}
+.pat .leg{animation:leg .16s ease-in-out infinite alternate}.pat .leg.b{animation-direction:alternate-reverse}
+@keyframes leg{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+.riddle{white-space:pre-line;text-align:center;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;line-height:1.35;margin:0 0 10px!important;color:#4e4535}
+.present{display:block;width:min(230px,60vw);margin:2px auto 0;padding:0;border:0;background:none;cursor:pointer}
+.present svg{width:100%;display:block;overflow:visible}
+.present:focus-visible{outline:3px solid var(--yel2);outline-offset:4px;border-radius:22px}
+.present .box{transform-origin:100px 180px;animation:wigB 1.6s ease-in-out infinite}
+@keyframes wigB{0%,55%,100%{transform:none}62%{transform:rotate(-3.5deg)}69%{transform:rotate(3.5deg)}76%{transform:rotate(-2.5deg)}83%{transform:rotate(2deg)}}
+.spa{display:block;width:100%;height:auto;max-height:38dvh;border-radius:18px;margin:0 0 12px;background:radial-gradient(circle at 50% 35%,#fff4d2,#f1dca2)}
+.steam{animation:steam 3.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-26px)}}
+.place{font-weight:800;color:#8a6410}
+@media (max-height:740px){.spa{max-height:22dvh}}
+@media (max-height:600px){.spa{max-height:14dvh}}
+.card.letter>.mBtns{position:static} /* der Knopf steht erst unter dem Brief, damit niemand das Ende übersieht */
+.btn.link{display:grid;place-items:center;text-decoration:none;width:100%;margin-top:4px;background:linear-gradient(#f7d04a,#eab525);color:var(--ink);box-shadow:inset 0 -3px 0 #b9850f}
+@media (prefers-reduced-motion:reduce){.cast,.cast .c-eyesOpen,.twinkle .lamp.on .lg,.star .rays,.fsnow,.sing .fslot>g,.present .box,.steam,#fNext{animation:none}.fsnow{opacity:0}}
 </style>
 </head>
 <body>
@@ -477,6 +546,11 @@ h1{font-size:27px;font-weight:800;line-height:1.05;color:var(--yel);margin:0;ove
         <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14224a"/><stop offset="1" stop-color="#3a5590"/></linearGradient>
         <linearGradient id="tubG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaa36a"/><stop offset=".5" stop-color="#c2723c"/><stop offset="1" stop-color="#8a4a22"/></linearGradient>
         <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="lampG0"><stop offset="0" stop-color="#ffd24a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="lampG1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+        <radialGradient id="lampG2"><stop offset="0" stop-color="#ff8a5c" stop-opacity=".95"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></radialGradient>
+        <linearGradient id="treeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9157"/><stop offset="1" stop-color="#1b5531"/></linearGradient>
+        <linearGradient id="potG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d68a52"/><stop offset="1" stop-color="#8a4a22"/></linearGradient>
         <pattern id="plaster" width="64" height="64" patternUnits="userSpaceOnUse"><circle cx="14" cy="18" r="11" fill="#fff" fill-opacity=".05"/><circle cx="46" cy="48" r="14" fill="#000" fill-opacity=".05"/><circle cx="50" cy="12" r="5" fill="#fff" fill-opacity=".06"/><circle cx="20" cy="52" r="4" fill="#000" fill-opacity=".05"/></pattern>
         <pattern id="stripes" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="5" fill="#f2c230"/><rect y="5" width="10" height="5" fill="#15110c"/></pattern>
         <clipPath id="clipFloor"><rect width="360" height="373"/></clipPath>
@@ -493,7 +567,7 @@ h1{font-size:27px;font-weight:800;line-height:1.05;color:var(--yel);margin:0;ove
       <rect y="15" width="360" height="3" fill="#000" fill-opacity=".25"/>
 
       <!-- Rundes Fenster auf Wiesenhöhe -->
-      <g data-say="win">
+      <g id="gWin" data-say="win">
         <circle cx="92" cy="132" r="36" fill="url(#skyG)"/>
         <g clip-path="url(#winClip)">
           <circle cx="110" cy="112" r="8" fill="#f7efcf"/>
@@ -542,7 +616,7 @@ h1{font-size:27px;font-weight:800;line-height:1.05;color:var(--yel);margin:0;ove
         <circle cx="42.5" cy="46.5" r="2" fill="#fff" fill-opacity=".7"/><circle cx="152.5" cy="46.5" r="2" fill="#fff" fill-opacity=".5"/><circle cx="262.5" cy="46.5" r="2" fill="#fff" fill-opacity=".7"/></g>
 
       <!-- Kamin aus Honigholz mit Adventskranz -->
-      <g transform="translate(-30 0)">
+      <g id="gFire" transform="translate(-30 0)">
       <g data-say="fire">
         <ellipse cx="290" cy="306" rx="80" ry="16" fill="url(#glow)"/>
         <rect x="238" y="194" width="104" height="106" rx="8" fill="#a8742f"/>
@@ -582,12 +656,15 @@ h1{font-size:27px;font-weight:800;line-height:1.05;color:var(--yel);margin:0;ove
       <rect y="296" width="360" height="6" fill="#2a1a0c"/>
 
       <!-- Fässer am Eingang -->
-      <g data-say="barrel">
+      <g id="gBarrel" data-say="barrel">
         <g fill="#8a5a26" stroke="#3b2716" stroke-width="3"><circle cx="68" cy="280" r="20"/><circle cx="108" cy="280" r="20"/><circle cx="88" cy="245" r="20"/></g>
         <g fill="none" stroke="#5e3c1b" stroke-width="1.6"><circle cx="68" cy="280" r="13"/><circle cx="108" cy="280" r="13"/><circle cx="88" cy="245" r="13"/></g>
         <path d="M68 262v36M108 262v36M88 227v36M50 280h36M90 280h36M70 245h36" stroke="#5e3c1b" stroke-width="1" stroke-opacity=".7"/>
         <circle cx="108" cy="280" r="3" fill="#2a1a0c"/>
       </g>
+
+      <!-- Weihnachtsbaum: dunkel bis zum Finale, danach leuchtet er -->
+      <g id="tree" data-say="tree" transform="translate(72 326) scale(.37)" hidden></g>
 
       <!-- Runder Teppich in Gelb und Schwarz -->
       <ellipse cx="180" cy="374" rx="150" ry="38" fill="#15110c"/>
@@ -629,20 +706,23 @@ h1{font-size:27px;font-weight:800;line-height:1.05;color:var(--yel);margin:0;ove
       <g clip-path="url(#clipFloor)"><g transform="translate(180 372) scale(1.05)"><g id="nf"><g id="nfMove"><g id="nfBreath"></g></g></g></g></g>
 
       <!-- Kupferwanne -->
-      <g transform="translate(180 22)"><g id="tubIn">
+      <g transform="translate(180 22)"><g id="tubIn"><g id="tubArt">
         <path d="M-62 366l-11 16h15l5-11zM62 366l11 16h-15l-5-11z" fill="#15110c"/>
         <path d="M-92 306h184v6a62 62 0 0 1-62 62h-60a62 62 0 0 1-62-62z" fill="url(#tubG)" stroke="#7a3e1a" stroke-width="2"/>
         <path d="M-70 330q70 18 140 0" stroke="#ffd0a0" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>
         <rect x="-98" y="300" width="196" height="10" rx="5" fill="#d68a52" stroke="#7a3e1a"/>
         <g fill="#fff"><circle cx="-80" cy="299" r="10"/><circle cx="-60" cy="294" r="13"/><circle cx="-36" cy="297" r="11"/><circle cx="-12" cy="292" r="12"/><circle cx="14" cy="296" r="12"/><circle cx="40" cy="293" r="13"/><circle cx="64" cy="297" r="11"/><circle cx="84" cy="300" r="9"/></g>
-      </g></g>
+      </g></g></g>
 
       <rect id="night" width="360" height="460" fill="#070a18" opacity="0" pointer-events="none"/>
       <g id="fx"></g>
+      <!-- Platz für Besuch: die Eule mit der Weihnachtspost, später die beiden Freunde -->
+      <g transform="translate(292 398)"><g id="visitor"></g></g>
       <ellipse id="nfHit" cx="180" cy="286" rx="68" ry="90" fill="none" pointer-events="all"/>
     </svg>
     <div id="bubble" aria-live="polite"><span></span></div>
     <div id="huntChip" hidden></div>
+    <button id="owlBtn" class="wbtn new" hidden><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><span>Eulenpost</span></button>
     <button id="wordBtn" class="wbtn" hidden aria-label="Zauberwort-Rätsel"><svg viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2zM8 9h8M8 13h6"/></svg><span>Zauberwort</span></button>
   </section>
 
@@ -663,6 +743,41 @@ h1{font-size:27px;font-weight:800;line-height:1.05;color:var(--yel);margin:0;ove
   <button id="gPause" class="gx gp" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
   <button id="gClose" class="gx" aria-label="Minispiel schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div id="gPanel" class="gpanel" hidden></div>
+</div>
+
+<div id="fin" hidden>
+  <div class="fw">
+    <svg id="fSvg" viewBox="0 0 360 720" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Der Weihnachtsbaum im Gemeinschaftsraum, davor drei Tierwesen">
+      <defs>
+        <radialGradient id="patG"><stop offset="0" stop-color="#e6f6ff" stop-opacity=".9"/><stop offset="1" stop-color="#9fd4ff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a9d8ff"/></linearGradient>
+      </defs>
+      <rect width="360" height="480" fill="url(#wallG)"/><rect width="360" height="480" fill="url(#plaster)"/>
+      <rect y="392" width="360" height="90" fill="#5e3c1b"/><rect y="389" width="360" height="6" fill="#3b2716"/>
+      <path d="M24 395V478M72 395V478M120 395V478M168 395V478M216 395V478M264 395V478M312 395V478" stroke="#000" stroke-opacity=".22" stroke-width="1.8"/>
+      <use href="#gWin" transform="translate(-41 118) scale(1.15)"/>
+      <use href="#gFire" transform="translate(-51 73) scale(1.35)"/>
+      <rect y="478" width="360" height="242" fill="url(#floorG)"/><rect y="474" width="360" height="7" fill="#2a1a0c"/>
+      <path d="M0 516H360M0 556H360M0 604H360M0 660H360" stroke="#000" stroke-opacity=".25"/>
+      <ellipse cx="180" cy="574" rx="176" ry="42" fill="#15110c"/><ellipse cx="180" cy="574" rx="165" ry="37" fill="#f2c230"/>
+      <ellipse cx="180" cy="574" rx="146" ry="30" fill="none" stroke="#15110c" stroke-width="3"/>
+      <g id="fTree" transform="translate(180 535)"></g>
+      <rect id="fDark" width="360" height="720" fill="#0a0a1e"/>
+      <g id="fLights" transform="translate(180 535)"></g>
+      <g id="fGifts"></g>
+      <g id="fCast"></g>
+      <rect id="fDark2" width="360" height="720" fill="#050714"/>
+      <g id="fStar"></g>
+      <g id="fPat"></g>
+      <g id="fOwl"></g>
+      <g id="fFx"></g>
+      <g id="fSnow"></g>
+      <rect id="fFlash" width="360" height="720" fill="#fff7d6"/>
+    </svg>
+    <h2 id="fTitle" hidden></h2>
+    <div id="fSay" role="status" hidden><b id="fWho"></b><p id="fTxt"></p><i id="fNext" aria-hidden="true"></i><button class="btn" id="fBtn" hidden></button></div>
+    <button id="fClose" class="gx" aria-label="Zurück in den Gemeinschaftsraum"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
 </div>
 
 <template id="tpl-niffler"><svg xmlns="http://www.w3.org/2000/svg"><g>
@@ -814,7 +929,17 @@ const CFG = {
   specialAtHunt: 3,     // bei dieser Schatzsuche kommt der besondere Brief
   letterTitle: 'Ein versiegelter Brief',
   // {dieser} wird zu „dieser kleine Niffler“, „dieses kleine Mondkalb“ oder „dieser kleine Phönix“, {er} zu „er“ bzw. „es“
-  letter: 'Liebe Chrissy,\n\n{dieser} hat überall nach Schätzen gesucht: in Gringotts, in der Winkelgasse und sogar unter dem Adventskranz.\n\nDen größten Schatz hat {er} trotzdem nicht gefunden. Den habe ich nämlich schon längst: dich.\n\nFrohen vierten Advent!\n\nIn Liebe,\ndein Schatz'
+  letter: 'Liebe Chrissy,\n\n{dieser} hat überall nach Schätzen gesucht: in Gringotts, in der Winkelgasse und sogar unter dem Adventskranz.\n\nDen größten Schatz hat {er} trotzdem nicht gefunden. Den habe ich nämlich schon längst: dich.\n\nFrohen vierten Advent!\n\nIn Liebe,\ndein Schatz',
+  // Großes Finale an Heiligabend. {bad} wird zu „schon 6-mal gebadet“ bzw. „liebevoll gebadet“
+  finale: {
+    nick: 'Süßmaus',
+    word: 'PULLOVER',
+    riddle: 'Molly strickt mich Jahr für Jahr,\nein Buchstabe vorn macht’s jedem klar.\nHarry trug mich voller Glück.\nWie heißt dies kuschelige Stück?',
+    hints: [[2, 'Tipp: Rons ist jedes Mal kastanienbraun.'], [4, 'Tipp: Vorne ein P, hinten ein R.'], [6, 'Der Stern flüstert: „Pullover …“']], // ab so vielen Versuchen
+    letterTitle: 'Ein Brief zu Heiligabend',
+    letter: 'Liebe Süßmaus,\n\nwie anfangs erwähnt, bist du der größte Schatz in meinem Leben.\n\nDu hast {n} gefüttert, gestreichelt und {bad}. Genauso liebevoll kümmerst du dich um alle, die du gernhast. Deshalb bist heute du an der Reihe: Diesmal wirst du verwöhnt und steigst selbst ins warme Wasser.\n\n“After all this time?”\n“Always.”\n\nFrohe Weihnachten! Ich liebe dich.\n\nDein Schatz',
+    gift: { title: 'Ein Besuch im Day Spa', place: 'Spa at the Andaz, Andaz München Schwabinger Tor', text: 'Pool, Sauna, Dampfbad und ganz viel Ruhe. Zaubern dürfen an diesem Tag die anderen.', url: 'https://www.andazspa.de/' }
+  }
 };
 /* ===================================================== */
 
@@ -914,7 +1039,7 @@ const LN = {
 function seasonal() {
   const d = new Date(), m = d.getMonth(), day = d.getDate();
   if (m === 11 && day < 24) return ['Bald ist Weihnachten! Ob ich Socken bekomme? Dobby wäre begeistert.', 'Frohen vierten Advent, {o}! Alle vier Kerzen brennen.', 'Die Christbaumkugeln glänzen so schön … darf ich eine behalten?'];
-  if (m === 11 && day <= 26) return ['Frohe Weihnachten, {o}!', 'Ob der Weihnachtsmann auch Galleonen bringt?'];
+  if (m === 11 && day <= 26) return ['Frohe Weihnachten, {o}!', 'Ob der Weihnachtsmann auch Galleonen bringt?', 'Heute gibt es bestimmt ein Festessen in der Großen Halle!'];
   return [];
 }
 const SAYS = {
@@ -923,7 +1048,8 @@ const SAYS = {
   barrel: () => ['Im Takt von „Helga Hufflepuff“ ans Fass klopfen, dann geht der Eingang auf. Falscher Takt gibt eine Essigdusche!'],
   plant: () => ['Professor Sprout wäre stolz auf unsere Pflanzen.', 'Die Pflanze wackelt. Oder bin das ich?'],
   fire: () => ['Eine Prise Flohpulver, und ab in die Winkelgasse!', 'Schön warm hier am Kamin.'],
-  kranz: () => { const d = new Date(); return d.getMonth() === 11 && d.getDate() <= 24 ? ['Alle vier Kerzen brennen. Bald ist Weihnachten!', 'Der Adventskranz duftet nach Tanne und Zimt.'] : ['Der Adventskranz duftet nach Tanne und Zimt.']; }
+  tree: () => st.fin.done ? ['Schau, wie er leuchtet! Das haben wir zusammen geschafft.', 'Unser Baum ist der schönste im ganzen Schloss.', 'Den Stern da oben … den rühre ich nicht an. Ehrenwort!'] : ['Unser Baum will einfach nicht leuchten. Ob die Eule etwas weiß?'],
+  kranz: () => { const d = new Date(), day = d.getDate(); return d.getMonth() === 11 && day <= 26 ? [day < 24 ? 'Alle vier Kerzen brennen. Bald ist Weihnachten!' : 'Alle vier Kerzen brennen. Frohe Weihnachten!', 'Der Adventskranz duftet nach Tanne und Zimt.'] : ['Der Adventskranz duftet nach Tanne und Zimt.']; }
 };
 
 const FSVG = {
@@ -967,9 +1093,10 @@ const ACH = [
   { id: 'felix', t: 'Felix Felicis', d: 'Alle Werte gleichzeitig über 80 %', ok: s => KEYS.every(k => s.s[k] > 80) },
   { id: 'night', t: 'Nachts im Schloss unterwegs', d: 'Dein schlafendes Tierwesen nachts besucht', ok: s => s.nightSeen },
   { id: 'day', t: 'Treu wie ein Hufflepuff', d: 'Insgesamt 24 Stunden lang glücklich', ok: s => s.happyMs >= 24 * H, p: s => [Math.floor(s.happyMs / H), 24] },
-  { id: 'shop1', t: 'Schick wie zum Weihnachtsball', d: 'Das erste Zubehör bei Madam Malkins gekauft', ok: s => Object.keys(s.owned || {}).length >= 1 },
+  { id: 'shop1', t: 'Schick wie zum Weihnachtsball', d: 'Das erste Zubehör bei Madam Malkins gekauft', ok: s => Object.keys(s.owned || {}).some(k => !ACC[k]?.gift) },
   { id: 'word1', t: 'Klug wie ein Ravenclaw', d: 'Das erste Zauberwort erraten', ok: s => (s.word && s.word.won) >= 1 },
   { id: 'letter', t: 'Der versiegelte Brief', d: 'Einen ganz besonderen Schatz gefunden', ok: s => s.special },
+  { id: 'fin', t: 'Heiligabend im Gemeinschaftsraum', d: 'Den Weihnachtsbaum zum Leuchten gebracht', ok: s => s.fin.done },
   { id: 'game50', t: 'Das Zeug zum Sucher', d: 'Im Minispiel 50 Punkte geschafft', ok: s => s.best >= 50 },
   { id: 'game150', t: 'Ohnegleichen!', d: 'Im Minispiel 150 Punkte geschafft', ok: s => s.best >= 150 }
 ];
@@ -980,8 +1107,8 @@ const SEAL2 = '<svg class="seal" viewBox="0 0 40 40"><circle cx="20" cy="20" r="
 
 /* ============ Zustand ============ */
 const fresh = () => ({ v: 1, name: '', created: 0, last: 0, lastAct: 0, s: { food: 62, clean: 74, fun: 56, energy: 86 }, sleep: false, coins: 0,
-  n: { feed: 0, bath: 0, hunt: 0, pet: 0, game: 0 }, happyMs: 0, ach: {}, hunt: null, items: {}, special: false, best: 0, unlockSeen: false, nightSeen: false, owned: {}, wear: { head: null, neck: null, face: null }, shopHint: false, shopSeen: false, word: { avail: 0, slot: -1, k: 0, cur: null, won: 0, played: 0 } });
-const merge = d => { const f = fresh(); if (!d || typeof d !== 'object' || !d.s) return f; return { ...f, ...d, s: { ...f.s, ...d.s }, n: { ...f.n, ...d.n }, ach: { ...d.ach }, items: { ...d.items }, owned: { ...d.owned }, wear: { ...f.wear, ...d.wear }, word: { ...f.word, ...d.word } }; };
+  n: { feed: 0, bath: 0, hunt: 0, pet: 0, game: 0 }, happyMs: 0, ach: {}, hunt: null, items: {}, special: false, best: 0, unlockSeen: false, nightSeen: false, owned: {}, wear: { head: null, neck: null, face: null }, shopHint: false, shopSeen: false, word: { avail: 0, slot: -1, k: 0, cur: null, won: 0, played: 0 }, fin: { step: 0, done: false } });
+const merge = d => { const f = fresh(); if (!d || typeof d !== 'object' || !d.s) return f; return { ...f, ...d, s: { ...f.s, ...d.s }, n: { ...f.n, ...d.n }, ach: { ...d.ach }, items: { ...d.items }, owned: { ...d.owned }, wear: { ...f.wear, ...d.wear }, word: { ...f.word, ...d.word }, fin: { ...f.fin, ...d.fin } }; };
 const load = () => { try { return merge(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return fresh(); } };
 let noSave = false;
 const save = () => { if (noSave) return; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
@@ -997,7 +1124,7 @@ const unlocked = () => achCount() >= CFG.unlockAt;
 const moodOf = () => { const m = Math.min(...KEYS.map(k => st.s[k])); return m < 25 ? 'sad' : m >= 70 ? 'happy' : 'ok'; };
 const worst = () => { let k = null, m = 30; for (const x of KEYS) if (st.s[x] < m) { m = st.s[x]; k = x; } return k; };
 const modalOpen = () => !!mcur;
-const gameOpen = () => !$('game').hidden;
+const gameOpen = () => !$('game').hidden || !!F;
 
 /* ============ Zeit ============ */
 function sim(from, to) {
@@ -1026,14 +1153,14 @@ function say(t, ms = 4600) {
   sayT = setTimeout(() => b.classList.remove('show'), ms);
   lastSay = Date.now();
 }
-function pt(tag, a, dx, dy, dur = 1200, s = 1, txt) {
+function pt(tag, a, dx, dy, dur = 1200, s = 1, txt, layer = $('fx')) {
   const e = document.createElementNS(NS, tag);
   for (const k in a) e.setAttribute(k, a[k]);
   if (txt) { e.textContent = txt; e.setAttribute('text-anchor', 'middle'); }
   e.setAttribute('class', 'pt');
   const x = a.cx ?? a.x, y = a.cy ?? a.y;
   e.style.cssText = `--dx:${dx}px;--dy:${dy}px;--s:${s};animation-duration:${dur}ms;transform-origin:${x}px ${y}px`;
-  $('fx').appendChild(e);
+  layer.appendChild(e);
   setTimeout(() => e.remove(), dur + 60);
 }
 const hearts = n => { for (let i = 0; i < n; i++) setTimeout(() => pt('text', { x: 180 + rnd(-34, 34), y: KIND().headY + 24, fill: '#ff86a8', 'font-size': rnd(16, 24).toFixed(0) }, rnd(-24, 24), rnd(-60, -90), 1300, 1.2, '♥'), i * 120); };
@@ -1121,6 +1248,7 @@ const SFX = {
   dig: () => { for (let i = 0; i < 6; i++) tone(110 + Math.random() * 60, .05, 'square', .03, i * .3); },
   whoosh: () => tone(280, .45, 'sine', .05, 0, 700),
   tiptoe: () => { for (let i = 0; i < 4; i++) tone(660 + i * 90, .06, 'sine', .04, i * .38); },
+  hoot: () => { tone(392, .28, 'sine', .07, 0, -30); tone(349, .5, 'sine', .07, .36, -40); },
   sleep: () => { tone(523, .25, 'sine', .05); tone(392, .4, 'sine', .05, .22); },
   wake: () => { tone(392, .15, 'sine', .06); tone(659, .28, 'sine', .06, .12); },
   pop: () => tone(300, .18, 'sine', .07, 0, 500),
@@ -1208,6 +1336,8 @@ function render() {
   $('gameDot').hidden = !st.gameNew || !unlocked();
   $('coinDot').hidden = !(st.shopHint && !st.shopSeen);
   $('wordBtn').hidden = !st.name || !wordReady();
+  $('owlBtn').hidden = visitor !== 'owl' || !!st.hunt;
+  treeRender();
   $('wordBtn').classList.toggle('new', !(st.word.cur && !st.word.cur.done && st.word.cur.g.length));
   $('stage').classList.toggle('hunting', !!st.hunt);
   $('achN').textContent = achCount() + '/' + ACH.length;
@@ -1294,26 +1424,43 @@ const ACC = {
   hut: { slot: 'head', price: 30, s: 'Zaubererhut', name: 'Zaubererhut', desc: 'Mit funkelnden Sternen.', ib: '-52 -228 104 92',
     svg: `<path d="M-28 -150C-22 -178 -8 -204 8 -222C12 -208 20 -190 28 -150Z" fill="#3b2f6b" ${O}/><path d="M-25 -164h50" stroke="#d9a21f" stroke-width="6"/><ellipse cx="0" cy="-150" rx="48" ry="10" fill="#3b2f6b" ${O}/><g fill="#ffd65a"><path d="M-6 -188l2 5 5 .5-4 3 1.5 5-4.5-3-4.5 3 1.5-5-4-3 5-.5z"/><circle cx="11" cy="-178" r="2"/><circle cx="3" cy="-204" r="1.6"/></g>` },
   krone: { slot: 'head', price: 45, s: 'Krönchen', name: 'Goldkrönchen', desc: 'Für kleine Majestäten.', ib: '-34 -186 68 44',
-    svg: `<path d="M-24 -147L-27 -172L-13 -160L0 -178L13 -160L27 -172L24 -147Z" fill="url(#goldG)" ${O}/><circle cx="0" cy="-156" r="4" fill="#e2455f" stroke="#1d171f" stroke-width="1.5"/><circle cx="-14" cy="-153" r="2.6" fill="#8fd3ff"/><circle cx="14" cy="-153" r="2.6" fill="#8fd3ff"/><g fill="#fff3b0"><circle cx="-27" cy="-173" r="3"/><circle cx="0" cy="-179" r="3"/><circle cx="27" cy="-173" r="3"/></g>` }
+    svg: `<path d="M-24 -147L-27 -172L-13 -160L0 -178L13 -160L27 -172L24 -147Z" fill="url(#goldG)" ${O}/><circle cx="0" cy="-156" r="4" fill="#e2455f" stroke="#1d171f" stroke-width="1.5"/><circle cx="-14" cy="-153" r="2.6" fill="#8fd3ff"/><circle cx="14" cy="-153" r="2.6" fill="#8fd3ff"/><g fill="#fff3b0"><circle cx="-27" cy="-173" r="3"/><circle cx="0" cy="-179" r="3"/><circle cx="27" cy="-173" r="3"/></g>` },
+  // Geschenk aus dem Finale, nicht zu kaufen. {i} ist der Anfangsbuchstabe des Tierwesens
+  pulli: { slot: 'neck', gift: true, price: 0, s: 'Pullover', name: 'Weasley-Pullover', desc: 'Von Molly gestrickt, mit ganz viel Liebe.', ib: '-60 -90 120 82',
+    svg: `<path d="M0 -85C31 -85 54.5 -67 54.5 -41C54.5 -29 50 -20 43 -14Q0 -4 -43 -14C-50 -20 -54.5 -29 -54.5 -41C-54.5 -67 -31 -85 0 -85Z" fill="#a8322d" ${O}/><path d="M-47 -20Q0 -9 47 -20" stroke="#7a1f1c" stroke-width="2" fill="none"/><g stroke="#c9544c" stroke-width="1.6" stroke-linecap="round" opacity=".8"><path d="M-40 -48l3 3 3-3M-38 -34l3 3 3-3M-28 -26l3 3 3-3M34 -48l3 3 3-3M32 -34l3 3 3-3M22 -26l3 3 3-3" fill="none"/></g><text x="0" y="-22" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="34" fill="#f2c230" stroke="#1d171f" stroke-width="3" paint-order="stroke" stroke-linejoin="round">{i}</text>`,
+    armL: `<path d="M-45 -65C-56 -58 -55 -46 -49 -39L-29 -43C-31 -51 -36 -60 -38 -65C-40 -68 -43 -67 -45 -65Z" fill="#a8322d" ${O}/><path d="M-49 -40L-29 -44" stroke="#f2c230" stroke-width="4.5" stroke-linecap="round"/>`,
+    armR: `<path d="M45 -65C56 -58 55 -46 49 -39L29 -43C31 -51 36 -60 38 -65C40 -68 43 -67 45 -65Z" fill="#a8322d" ${O}/><path d="M49 -40L29 -44" stroke="#f2c230" stroke-width="4.5" stroke-linecap="round"/>` }
 };
+const shopItems = () => Object.entries(ACC).filter(([k, x]) => !x.gift || st.owned[k]);
 const gal = n => n + (n === 1 ? ' Galleone' : ' Galleonen');
-const WEAR_VERB = { schleife: ['Anstecken', 'Abnehmen', 'Angesteckt'], fliege: ['Umbinden', 'Abnehmen', 'Umgebunden'], schal: ['Umbinden', 'Abnehmen', 'Umgebunden'] };
+const WEAR_VERB = { schleife: ['Anstecken', 'Abnehmen', 'Angesteckt'], fliege: ['Umbinden', 'Abnehmen', 'Umgebunden'], schal: ['Umbinden', 'Abnehmen', 'Umgebunden'], pulli: ['Anziehen', 'Ausziehen', 'Angezogen'] };
 const wv = k => WEAR_VERB[k] || ['Aufsetzen', 'Absetzen', 'Aufgesetzt'];
 const COIN_ICO = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f2c230" stroke="#b9850f" stroke-width="1.6"/><path d="M15 9.7A3.5 3.5 0 1 0 15.4 13H12" stroke="#15110c" stroke-width="2" fill="none"/></svg>';
+function addWear(g, wear) {
+  for (const slot of ['neck', 'face', 'head']) {
+    const a = ACC[wear[slot]];
+    if (!a) continue;
+    for (const [at, svg] of [[slot === 'neck' ? 'body' : 'head', a.svg], ['armL', a.armL], ['armR', a.armR]]) {
+      const host = svg && g.querySelector('#' + at);
+      if (!host) continue;
+      const x = document.createElementNS(NS, 'g');
+      x.setAttribute('class', 'acc acc-' + slot);
+      x.innerHTML = accSvg(svg);
+      host.appendChild(x);
+    }
+  }
+}
+const accSvg = svg => svg.replace('{i}', esc((st.name || 'T').charAt(0).toUpperCase()));
 function applyWear() {
-  for (const id of ['accHead', 'accNeck', 'accFace']) { const e = document.getElementById(id); if (e) e.remove(); }
-  const head = $('head'), body = $('body');
-  if (!head || !body) return;
-  const mk = (id, item) => { const g = document.createElementNS(NS, 'g'); g.id = id; g.innerHTML = ACC[item].svg; return g; };
-  if (ACC[st.wear.neck]) body.appendChild(mk('accNeck', st.wear.neck));
-  if (ACC[st.wear.face]) head.appendChild(mk('accFace', st.wear.face));
-  if (ACC[st.wear.head]) head.appendChild(mk('accHead', st.wear.head));
+  const g = $('nfBreath');
+  g.querySelectorAll('.acc').forEach(e => e.remove());
+  addWear(g, st.wear);
   nfImg = null;
 }
+const tplOf = kind => $('tpl-' + (KINDS[kind] ? kind : 'niffler')).content.querySelector('g').cloneNode(true);
 function dressedMarkup(kind, wear) {
-  const g = strip($('tpl-' + (KINDS[kind] ? kind : 'niffler')).content.querySelector('g').cloneNode(true));
-  const add = (parent, item) => { if (parent && ACC[item]) { const x = document.createElementNS(NS, 'g'); x.innerHTML = ACC[item].svg; parent.appendChild(x); } };
-  add(g.querySelector('#body'), wear.neck); add(g.querySelector('#head'), wear.face); add(g.querySelector('#head'), wear.head);
+  const g = strip(tplOf(kind));
+  addWear(g, wear);
   g.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
   return new XMLSerializer().serializeToString(g);
 }
@@ -1326,7 +1473,7 @@ function shopHtml() {
   return `<div class="shopHead"><h2>Madam Malkins</h2><span class="bal">${COIN_ICO}<b>${st.coins}</b></span></div>
 <p class="sub">Anzüge für alle Gelegenheiten – jetzt auch für Tierwesen.</p>
 <div class="shopTop"><svg class="mann" viewBox="-74 -232 148 238">${dressedMarkup(st.kind, preview)}</svg><div class="shopInfo"><b>${a.name}</b><p>${a.desc}</p>${owned ? '' : `<p class="pz">${gal(a.price)}</p>`}<button class="btn${poor ? ' ghost' : ''}" data-sb="1" id="shopBtn">${btn}</button>${poor ? `<p class="hint">Dir ${miss === 1 ? 'fehlt' : 'fehlen'} noch ${gal(miss)}. Schatzsuche und Minispiel bringen neue.</p>` : ''}</div></div>
-<div class="shopGrid">${Object.entries(ACC).map(([k, x]) => { const o = !!st.owned[k], w = st.wear[x.slot] === k; return `<button class="it${k === shopSel ? ' sel' : ''}${w ? ' worn' : ''}${!o && st.coins < x.price ? ' poor' : ''}" data-s="${k}" aria-label="${x.name}"><svg viewBox="${x.ib}">${x.svg}</svg><b>${x.s}</b>${o ? `<span class="stt">${w ? wv(k)[2] : 'Im Schrank'}</span>` : `<span class="pr"><i></i>${x.price}</span>`}</button>`; }).join('')}</div>`;
+<div class="shopGrid">${shopItems().map(([k, x]) => { const o = !!st.owned[k], w = st.wear[x.slot] === k; return `<button class="it${k === shopSel ? ' sel' : ''}${w ? ' worn' : ''}${!o && st.coins < x.price ? ' poor' : ''}" data-s="${k}" aria-label="${x.name}"><svg viewBox="${x.ib}">${x.armL ? accSvg(x.armL + x.armR + x.svg) : x.svg}</svg><b>${x.s}</b>${o ? `<span class="stt">${w ? wv(k)[2] : 'Im Schrank'}</span>` : `<span class="pr"><i></i>${x.price}</span>`}</button>`; }).join('')}</div>`;
 }
 function shopRender() { const c = $('card'), y = c.scrollTop; $('mBody').innerHTML = '<div class="grab"></div>' + shopHtml(); c.scrollTop = y; }
 function shopAction() {
@@ -1346,7 +1493,7 @@ function shopAction() {
 async function shop() {
   if (modalOpen() || !st.name) return;
   if (!st.shopSeen) { st.shopSeen = true; save(); render(); }
-  if (!ACC[shopSel]) shopSel = st.wear.head || Object.keys(ACC).find(k => !st.owned[k]) || 'schleife';
+  if (!ACC[shopSel]) shopSel = st.wear.head || Object.keys(ACC).find(k => !st.owned[k] && !ACC[k].gift) || 'schleife';
   shopDirty = false;
   await modal(shopHtml(), ['Fertig'], 'sheet cancel');
   if (shopDirty && !st.hunt && !busy) { joy(1500); hearts(3); say(pick(['Wie sehe ich aus? Schick, oder?', 'Hach, ich fühle mich wie beim Weihnachtsball!', 'Danke, {o}! Das trage ich jetzt jeden Tag.'])); }
@@ -1377,6 +1524,8 @@ const WORD_ORDER = (() => {
 const KB = ['QWERTZUIOPÜ', 'ASDFGHJKLÖÄ', 'YXCVBNM'];
 const IC_SCROLL = 'M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2zM8 9h8M8 13h6';
 let wordReveal = -1, wordMsg = '', wordShake = false;
+let finW = null; // Rätsel des Finales: beliebig viele Versuche, zählt nicht in die Statistik
+const wordCur = () => finW || st.word.cur;
 const wordReady = () => !!(st.word.cur && !st.word.cur.done) || st.word.avail > 0;
 const wordUnlocked = () => st.word.slot >= 0 || st.word.played > 0 || wordReady();
 function nextHourLabel() { const d = new Date(); d.setHours(d.getHours() + 1, 0, 0, 0); return d.getHours() + ' Uhr'; }
@@ -1400,23 +1549,24 @@ function wordEval(guess, word) {
   return res;
 }
 function wordHtml() {
-  const P = st.word.cur, w = [...P.w], n = w.length, pr = { a: 1, p: 2, c: 3 }, ks = {}, rows = [];
+  const P = wordCur(), w = [...P.w], n = w.length, R = P.free ? 4 : 6, off = Math.max(0, P.g.length - R + (P.done ? 0 : 1)), pr = { a: 1, p: 2, c: 3 }, ks = {}, rows = [];
   P.g.forEach(g => wordEval([...g], w).forEach((r, i) => { const L = [...g][i]; if (!ks[L] || pr[r] > pr[ks[L]]) ks[L] = r; }));
-  for (let r = 0; r < 6; r++) {
+  for (let r = off; r < off + R; r++) {
     const g = P.g[r] ? [...P.g[r]] : null, typing = r === P.g.length && !P.done ? [...P.t] : [];
     const ev = g ? wordEval(g, w) : null;
     const cells = Array.from({ length: n }, (_, i) => { const L = g ? g[i] : (typing[i] || ''); return `<span class="tl${ev ? ' ' + ev[i] : L ? ' f' : ''}" style="--i:${i}">${L}</span>`; }).join('');
     rows.push(`<div class="r${r === wordReveal ? ' rev' : ''}${r === P.g.length && wordShake ? ' shake' : ''}">${cells}</div>`);
   }
   let msg = '';
-  if (P.done) msg = (P.won ? `<p class="wmsg win">Ausgezeichnet! Das Zauberwort war <b>${P.w}</b>. +${P.rew} Galleonen</p>` : `<p class="wmsg">Das Zauberwort war <b>${P.w}</b>. Beim nächsten Mal klappt’s!</p>`)
+  if (P.free) { const h = CFG.finale.hints.filter(([k]) => P.g.length >= k).pop(); msg = P.done ? '<p class="wmsg win">Das ist das Zauberwort!</p>' : wordMsg || h ? `<p class="wmsg">${wordMsg || h[1]}</p>` : ''; }
+  else if (P.done) msg = (P.won ? `<p class="wmsg win">Ausgezeichnet! Das Zauberwort war <b>${P.w}</b>. +${P.rew} Galleonen</p>` : `<p class="wmsg">Das Zauberwort war <b>${P.w}</b>. Beim nächsten Mal klappt’s!</p>`)
     + `<p class="wrule">${st.word.avail > 0 ? 'Ein weiteres Rätsel wartet schon auf dich.' : Date.now() >= WORD_END ? 'Das war eines der letzten Zauberwort-Rätsel.' : 'Das nächste Rätsel gibt es nach einem Minispiel, höchstens eins pro Stunde.'}</p>`;
   else if (wordMsg) msg = `<p class="wmsg">${wordMsg}</p>`;
   else if (!P.g.length) msg = '<p class="wrule"><span class="np"><i class="c">Grün</i> richtig</span> · <span class="np"><i class="p">Gelb</i> an anderer Stelle</span> · <span class="np"><i class="a">Grau</i> nicht im Wort</span></p>';
   const key = k => `<button class="ky ${ks[k] || ''}" data-k="${k}">${k}</button>`;
   const kb = P.done ? (st.word.avail > 0 ? '<div class="mBtns"><button class="btn" data-k="NEXT">Nächstes Rätsel</button></div>' : '')
     : `<div class="kb"><div class="kr">${[...KB[0]].map(key).join('')}</div><div class="kr">${[...KB[1]].map(key).join('')}</div><div class="kr k3"><button class="ky wide" data-k="ENTER">Prüfen</button>${[...KB[2]].map(key).join('')}<button class="ky wide" data-k="DEL" aria-label="Letzten Buchstaben löschen"><svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6zM12 9l5 6M17 9l-5 6"/></svg></button></div></div>`;
-  return `<div class="whead"><div><h2>Zauberwort</h2><span class="wsub">${P.cat} · ${n} Buchstaben</span></div><button class="wx" data-v="close" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wgrid" style="--n:${n}">${rows.join('')}</div>${msg}${kb}`;
+  return `<div class="whead"><div><h2>${P.free ? 'Das letzte Zauberwort' : 'Zauberwort'}</h2><span class="wsub">${P.cat} · ${n} Buchstaben</span></div><button class="wx" data-v="close" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${P.free ? `<p class="riddle">${esc(CFG.finale.riddle)}</p>` : ''}<div class="wgrid" style="--n:${n}">${rows.join('')}</div>${msg}${kb}`;
 }
 function wordRender() {
   if (!mcur || !/\bword\b/.test(mcur.cl)) return;
@@ -1432,7 +1582,7 @@ function wordStart() {
   return true;
 }
 function wordKey(k) {
-  const P = st.word.cur;
+  const P = wordCur();
   if (!P) return;
   if (k === 'NEXT') { if (P.done && wordStart()) { SFX.tap(); wordMsg = ''; wordRender(); } return; }
   if (P.done) return;
@@ -1444,7 +1594,9 @@ function wordKey(k) {
     else {
       P.g.push(P.t); P.t = ''; wordReveal = P.g.length - 1;
       const won = P.g[P.g.length - 1] === P.w;
-      if (won || P.g.length >= 6) wordFinish(won); else SFX.tick();
+      if (P.free) finWordTry(won);
+      else if (won || P.g.length >= 6) wordFinish(won);
+      else SFX.tick();
     }
   } else if (cur.length < len) { P.t += k; SFX.tap(); }
   save(); wordRender();
@@ -1489,6 +1641,8 @@ const IC = {
   hand: 'M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7s-5-2-6.5-5L3 12a1.5 1.5 0 0 1 2.4-1.8L8 13',
   shovel: 'M13.5 4.5l6 6M16.5 7.5L9 15M5.5 13.5l5 5-2.3 2.3a2.5 2.5 0 0 1-3.5 0l-1.5-1.5a2.5 2.5 0 0 1 0-3.5z',
   phone: 'M7 3h10v18H7zM11 18h2',
+  gift: 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.5a1.8 1.8 0 0 1 3.2-1C11.5 4.7 12 7 12 7zM12 7c3 0 5-1 5-2.5a1.8 1.8 0 0 0-3.2-1C12.5 4.7 12 7 12 7z',
+  star: 'M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.5l-5.1 2.7 1-5.7-4.1-4 5.7-.8z',
   shop: 'M12 8.5V7.6a2 2 0 1 0-2-2M12 8.5L3 15.5h18z'
 };
 async function openAch() {
@@ -1503,10 +1657,12 @@ ${wordUnlocked() ? `<button class="row" data-v="word">${ri(IC_SCROLL)}<span>Zaub
 <button class="row" data-v="ach">${ri(TROPHY)}<span>Erfolge und Schatzkammer<small>${achCount()} von ${ACH.length} Erfolgen</small></span></button>
 <button class="row" data-v="help">${ri(IC.help)}<span>So funktioniert’s<small>Pflege, Nachtruhe, Schatzsuche, Minispiel</small></span></button>
 ${st.special ? `<button class="row" data-v="letter">${ri(IC.letter)}<span>Den versiegelten Brief lesen</span></button>` : ''}
+${st.fin.done ? `<button class="row" data-v="gift">${ri(IC.gift)}<span>Brief und Geschenk zu Heiligabend</span></button>
+<button class="row" data-v="again">${ri(IC.star)}<span>Heiligabend noch einmal erleben</span></button>` : st.name ? `<button class="row" data-v="owl">${ri(IC.star)}<span>Eulenpost zu Heiligabend<small>${st.fin.step ? 'Der Weihnachtsbaum wartet auf dich' : 'Eine Eule hat etwas für dich'}</small></span></button>` : ''}
 <button class="row" role="switch" aria-checked="${prefs.sound}" data-t="sound">${ri(IC.sound)}<span>Töne</span><i class="sw"></i></button>
 <button class="row" role="switch" aria-checked="${prefs.vibe}" data-t="vibe">${ri(IC.vibe)}<span>Vibration</span><i class="sw"></i></button>
 </div>`, ['Schließen'], 'sheet cancel');
-  if (v === 'shop') shop(); else if (v === 'word') openWord(); else if (v === 'ach') openAch(); else if (v === 'help') help(); else if (v === 'letter') modal(letterHtml(), ['♥ Schließen']);
+  if (v === 'shop') shop(); else if (v === 'word') openWord(); else if (v === 'ach') openAch(); else if (v === 'help') help(); else if (v === 'letter') modal(letterHtml(), ['♥ Schließen']); else if (v === 'gift') finLetter(); else if (v === 'again') finale(0); else if (v === 'owl') owlPost();
 }
 function help() {
   const K = KIND(), n = esc(st.name || cap(K.dein));
@@ -1544,9 +1700,10 @@ function tick() {
   if (was !== st.sleep && !busy) say(st.sleep ? pick(LN.fallAsleep) : pick(LN.wake));
   if (st.sleep && isNight(now)) st.nightSeen = true;
   checkHunt();
-  checkAch();
+  if (!F) checkAch(); // Erfolge erst nach dem Finale melden, sonst verdeckt der Hinweis den Brief
   render();
   const free = !busy && !st.hunt && !modalOpen() && !gameOpen();
+  if (free) visits(now);
   if (free && !st.sleep && !idleOn && now >= nextIdle) idle();
   if (st.sleep && !st.hunt && now - lastZ > 1700) { lastZ = now; zzz(); }
   if (free && !st.sleep && !st.shopHint && st.coins >= 8 && now - lastSay > 5000) { st.shopHint = true; save(); render(); say(`Wir haben schon ${st.coins} Galleonen! Tipp oben auf die Münzen, dann gehen wir bei Madam Malkins einkaufen.`, 6500); }
@@ -2242,9 +2399,555 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { if (!G) return; if (e.key === 'ArrowLeft') G.kl = 0; if (e.key === 'ArrowRight') G.kr = 0; });
 
+/* ============ Weihnachtsbaum ============ */
+// Koordinaten: Ursprung unten in der Mitte des Topfs, Spitze bei y = -382
+const TIERS = [[-382, -300, 42], [-327, -232, 62], [-267, -164, 80], [-202, -100, 96], [-137, -38, 110]]; // oben, unten, halbe Breite
+const CHAIN = [[0, -350], [32, -302], [-52, -246], [60, -190], [-80, -134], [70, -104]]; // Verlauf der Lichterkette
+const LAMPS = [['#ffd24a', 0], ['#fff3c4', 1], ['#ff8a5c', 2]];
+const DECO = [[-14, -312, 0], [26, -268, 1], [-30, -268, 2], [4, -222, 3], [-52, -200, 1], [50, -156, 2], [-12, -160, 0], [-62, -104, 3], [22, -122, 1], [-30, -74, 2], [84, -66, 0], [-88, -58, 1], [48, -62, 3]];
+const TREE_UNTIL = new Date(2027, 0, 7).getTime(); // nach Dreikönig steht wieder das Fass da
+function tierPath([top, bot, hw]) {
+  const n = Math.round(hw / 13), w = 2 * hw / n;
+  let d = `M0 ${top}C${hw * .22} ${top + (bot - top) * .42} ${hw * .55} ${bot - (bot - top) * .3} ${hw} ${bot - 6}`;
+  for (let i = 0; i < n; i++) { const x = hw - (i + 1) * w; d += `Q${(x + w / 2).toFixed(1)} ${bot + 13} ${x.toFixed(1)} ${bot - 6}`; }
+  return d + `C${-hw * .55} ${bot - (bot - top) * .3} ${-hw * .22} ${top + (bot - top) * .42} 0 ${top}Z`;
+}
+function treeMarkup() {
+  const tiers = [...TIERS].reverse().map((t, i) => {
+    const [top, bot, hw] = t, h = bot - top;
+    return `${i ? `<path d="${tierPath(t)}" transform="translate(0 9)" fill="#0c2415" opacity=".42"/>` : ''}<path d="${tierPath(t)}" fill="url(#treeG)" stroke="#10311c" stroke-width="2.6" stroke-linejoin="round"/><path d="M${-hw * .3} ${bot - h * .42}q-6 12-16 18M${hw * .1} ${bot - h * .5}q3 14-3 22M${hw * .42} ${bot - h * .32}q8 9 16 11M${-hw * .62} ${bot - h * .16}q-7 6-14 7" stroke="#6fbf7f" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".45"/>`;
+  }).join('');
+  const bauble = ([x, y, k], i) => {
+    const [fill, band] = [['#f2c230', '#15110c'], ['#fbf5e6', '#f2c230'], ['#d43a3a', '#ffb3a8'], ['#15110c', '#f2c230']][k];
+    return `<g class="deco" style="--d:${(i * .07).toFixed(2)}s"><path d="M${x} ${y - 13}v5" stroke="#e8b84a" stroke-width="2"/><circle cx="${x}" cy="${y}" r="8.5" fill="${fill}" stroke="#1d171f" stroke-width="1.8"/><path d="M${x - 7.6} ${y + 1.5}q7.6 4.5 15.2 0" stroke="${band}" stroke-width="2.6" fill="none"/><circle cx="${x - 3}" cy="${y - 3.5}" r="2" fill="#fff" opacity=".75"/></g>`;
+  };
+  return `<g class="foliage"><rect x="-10" y="-46" width="20" height="26" fill="#6b4521" stroke="#2a1a0c" stroke-width="2.4"/>${tiers}</g><path d="M-30 -28h60l-7 28h-46z" fill="url(#potG)" stroke="#3b2716" stroke-width="2.4" stroke-linejoin="round"/><rect x="-34" y="-34" width="68" height="10" rx="5" fill="#d68a52" stroke="#3b2716" stroke-width="2.4"/>${DECO.map(bauble).join('')}`;
+}
+// Punkte und Kabel der Lichterkette, ein Eintrag je Abschnitt
+function chainSegs(gap) {
+  const out = [];
+  let rest = gap / 2, n = 0;
+  for (let i = 1; i < CHAIN.length; i++) {
+    const [x0, y0] = CHAIN[i - 1], [x2, y2] = CHAIN[i], x1 = (x0 + x2) / 2, y1 = (y0 + y2) / 2 + 16, pts = [];
+    let px = x0, py = y0;
+    for (let k = 1; k <= 60; k++) {
+      const t = k / 60, u = 1 - t, x = u * u * x0 + 2 * u * t * x1 + t * t * x2, y = u * u * y0 + 2 * u * t * y1 + t * t * y2;
+      rest -= Math.hypot(x - px, y - py); px = x; py = y;
+      if (rest <= 0) { pts.push([x, y, n++]); rest += gap; }
+    }
+    out.push({ d: `M${x0} ${y0}Q${x1} ${y1} ${x2} ${y2}`, pts });
+  }
+  return out;
+}
+const lampSvg = ([x, y, n]) => { const [c, g] = LAMPS[n % LAMPS.length]; return `<g class="lamp" style="--c:${c};--d:-${(n * .37 % 1.7).toFixed(2)}s" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="lg" r="15" fill="url(#lampG${g})"/><circle class="lb" r="4.6"/></g>`; };
+const wireSvg = d => `<path d="${d}" stroke="#15110c" stroke-width="2" fill="none" opacity=".75"/>`;
+const starSvg = (c = '') => `<g class="star ${c}"><g class="halo"><circle r="74" fill="url(#glow)"/><g class="rays"><path d="M0 -58l5 34h-10zM0 58l5-34h-10zM-58 0l34 5v-10zM58 0l-34 5v-10zM-41 -41l28 20-8 8zM41 41l-28-20 8-8zM41 -41l-28 20 8 8zM-41 41l28-20-8-8z" fill="#ffe08a" opacity=".55"/></g></g><path class="sb" d="M0 -25C2.5 -25 4.5 -13 7.5 -9.5C11 -7 24 -8 24.5 -5.5C25 -3 14.5 3.5 13 7.5C12 11.5 17.5 22 15.5 23.5C13.5 25 4.5 17 0 17C-4.5 17 -13.5 25 -15.5 23.5C-17.5 22 -12 11.5 -13 7.5C-14.5 3.5 -25 -3 -24.5 -5.5C-24 -8 -11 -7 -7.5 -9.5C-4.5 -13 -2.5 -25 0 -25Z" stroke="#5a3d0c" stroke-width="2.4" stroke-linejoin="round"/><path d="M-3 -15q-2 6-7 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".7"/></g>`;
+let treeState = '';
+function treeRender() { // Baum im Gemeinschaftsraum
+  const on = !!st.name && (!st.fin.done || Date.now() < TREE_UNTIL), want = on ? (st.fin.done ? 'lit' : 'dark') : 'off';
+  if (want === treeState) return;
+  treeState = want;
+  const t = $('tree');
+  t.toggleAttribute('hidden', !on);
+  $('gBarrel').toggleAttribute('hidden', on);
+  t.setAttribute('class', want === 'lit' ? 'lit decked twinkle' : '');
+  t.innerHTML = !on ? '' : treeMarkup() + (want === 'lit' ? chainSegs(30).map(s => wireSvg(s.d) + s.pts.map(lampSvg).join('')).join('') + `<g transform="translate(0 -392) scale(1.15)">${starSvg('lit')}</g>` : '');
+  t.querySelectorAll('.lamp').forEach(e => e.classList.add('on'));
+}
+
+/* ============ Besuch: Eule und Freunde ============ */
+const OWL = '<g class="cast" style="--o-armL:-29px -52px;--o-armR:29px -52px;--o-head:0 -50px"><path d="M-12 -4v7M-8 -4v8M12 -4v7M8 -4v8" stroke="#d9a21f" stroke-width="3" stroke-linecap="round"/><path d="M0 -84C25 -84 35 -65 34 -39C33 -15 20 -2 0 -2C-20 -2 -33 -15 -34 -39C-35 -65 -25 -84 0 -84Z" fill="#fbf7ec" stroke="#2b2433" stroke-width="2.2"/><path d="M-9 -20q3 3 6 0M4 -20q3 3 6 0M-3 -12q3 3 6 0" stroke="#c9bfa8" stroke-width="2.2" fill="none" stroke-linecap="round"/><g class="c-armL"><path d="M-29 -54C-43 -44 -43 -20 -28 -11C-23 -22 -22 -40 -29 -54Z" fill="#e9e1cd" stroke="#2b2433" stroke-width="2.2" stroke-linejoin="round"/></g><g class="c-armR"><path d="M29 -54C43 -44 43 -20 28 -11C23 -22 22 -40 29 -54Z" fill="#e9e1cd" stroke="#2b2433" stroke-width="2.2" stroke-linejoin="round"/></g><circle cx="-12.5" cy="-60" r="12" fill="#fff" stroke="#e0d6bf" stroke-width="1.6"/><circle cx="12.5" cy="-60" r="12" fill="#fff" stroke="#e0d6bf" stroke-width="1.6"/><g class="c-eyesOpen" style="--o-eyesOpen:0 -60px"><circle cx="-12" cy="-60" r="8.4" fill="#f2c230"/><circle cx="12" cy="-60" r="8.4" fill="#f2c230"/><circle cx="-12" cy="-60" r="6.8" fill="#15110c"/><circle cx="12" cy="-60" r="6.8" fill="#15110c"/><circle cx="-14" cy="-62.5" r="2.8" fill="#fff"/><circle cx="10" cy="-62.5" r="2.8" fill="#fff"/></g><path d="M-4 -53q4-3 8 0l-4 8z" fill="#d9a21f" stroke="#2b2433" stroke-width="1.6" stroke-linejoin="round"/><g><rect x="-17" y="-46" width="34" height="22" rx="2.5" fill="#fff3cf" stroke="#8a6a34" stroke-width="1.8"/><path d="M-16 -45l16 12 16-12" fill="none" stroke="#8a6a34" stroke-width="1.6"/><circle cx="0" cy="-33" r="4.6" fill="#d43a3a"/></g></g>';
+const VISIT = ['Schau mal, {f} ist zu Besuch!', '{f} schaut vorbei und bewundert unseren Baum.', 'Hihi, {f} hat Kesselkuchen mitgebracht!'];
+const friendName = k => KINDS[k].def === st.name ? KINDS[k].label : KINDS[k].def;
+const friends = () => Object.keys(KINDS).filter(k => k !== st.kind);
+const FRIEND_WEAR = { niffler: { head: 'mutze' }, mondkalb: { head: 'schleife', neck: 'schal' }, phoenix: { head: 'mutze' } };
+let visitor = '', nextVisit = 0;
+function visits(now) {
+  if (st.sleep && st.fin.done || visitor) return;
+  if (!nextVisit) { nextVisit = now + (st.fin.done ? 20e3 : 2500); return; }
+  if (now < nextVisit) return;
+  if (!st.fin.done) owlArrive(); else friendVisit();
+}
+function visitorIn(who, html, from) {
+  const v = $('visitor');
+  visitor = who; v.dataset.who = who; v.innerHTML = html;
+  return v.animate([{ transform: from, opacity: 1 }, { transform: 'none', opacity: 1 }], { duration: 1300, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
+}
+function visitorOut(to) {
+  const v = $('visitor');
+  visitor = ''; delete v.dataset.who;
+  v.animate([{ transform: 'none', opacity: 1 }, { transform: to, opacity: 1, offset: .99 }, { transform: to, opacity: 0 }], { duration: 1100, easing: 'ease-in', fill: 'forwards' });
+}
+function owlArrive() {
+  const a = visitorIn('owl', OWL.replace('class="cast"', 'class="cast flap"'), 'translate(-40px,-420px)');
+  SFX.whoosh();
+  a.onfinish = () => { $('visitor').firstElementChild.classList.remove('flap'); SFX.hoot(); render(); if (!st.sleep) say('Huhu! Da ist Eulenpost für dich, {o}. Tipp die Eule an!', 7000); };
+}
+function friendVisit() {
+  const k = pick(friends());
+  visitorIn('friend', `<g transform="scale(.56)">${castMarkup(k, FRIEND_WEAR[k])}</g>`, 'translateX(130px)').onfinish = () => {
+    if (visitor !== 'friend') return;
+    say(pick(VISIT).replace('{f}', friendName(k)), 4200);
+    $('visitor').querySelector('.cast').classList.add('joy');
+    for (let i = 0; i < 3; i++) setTimeout(() => pt('text', { x: 292 + rnd(-16, 16), y: 300, fill: '#ff86a8', 'font-size': 16 }, rnd(-10, 10), -44, 1300, 1.2, '♥'), 300 + i * 260);
+    setTimeout(() => { visitorOut('translateX(130px)'); nextVisit = Date.now() + rnd(80e3, 160e3); }, 9000);
+  };
+}
+async function owlPost() {
+  if (modalOpen() || gameOpen() || busy) return;
+  if (st.hunt) return say(LN.away);
+  const v = await modal(`<div class="lhead">${SEAL}<div><b>Eilige Eulenpost</b><span>zugestellt an Heiligabend</span></div></div><p class="lt">Liebe ${esc(CFG.owner)},
+
+im Gemeinschaftsraum steht ein Weihnachtsbaum, aber er will einfach nicht leuchten. Kein Zauberspruch hat bisher geholfen.
+
+Man sagt, so ein Baum erwacht nur, wenn drei Freunde ihn gemeinsam schmücken. Zwei davon sind schon durch den Schnee unterwegs zu euch.
+
+Herzliche Grüße
+Newt Scamander</p><p class="ps">PS: Nimm dir fünf Minuten Zeit. Mit Ton ist es am schönsten.</p>`, ['Zum Weihnachtsbaum', 'Später']);
+  if (v === 0) finale(st.fin.step);
+}
+
+/* ============ Großes Finale: Heiligabend ============ */
+let F = null; // laufendes Finale
+const STOP = Symbol('Finale geschlossen');
+// Wartet auf ein Ereignis und bricht ab, sobald das Finale geschlossen wird
+const fHold = setup => new Promise((res, rej) => {
+  const run = F;
+  if (!run || run.closing) return rej(STOP);
+  const stop = () => rej(STOP);
+  run.stops.add(stop);
+  setup(v => { run.stops.delete(stop); res(v); });
+});
+const fWait = ms => fHold(done => setTimeout(done, ms));
+const fMove = (el, frames, duration, easing = 'ease-in-out') => fHold(done => { el.animate(frames, { duration, easing, fill: 'forwards' }).onfinish = done; });
+const CAST_DROP = ['eyesClosed', 'brows', 'mouthSad', 'mouthO', 'tear', 'foam', 'foodW', 'hold'];
+function castMarkup(kind, wear) {
+  const g = tplOf(kind);
+  for (const id of CAST_DROP) g.querySelector('#' + id)?.remove();
+  addWear(g, wear);
+  g.querySelectorAll('[id]').forEach(e => { e.classList.add('c-' + e.id); e.removeAttribute('id'); });
+  return `<g class="cast" style="${Object.entries(KINDS[kind].o).map(([k, v]) => `--o-${k}:${v}`).join(';')};--bd:-${rnd(0, 4).toFixed(1)}s">${new XMLSerializer().serializeToString(g)}</g>`;
+}
+const SPOT = [[180, 581], [75, 571], [285, 571]], FS = .74; // Plätze vor dem Baum: eigenes Tier, zwei Freunde
+const cast = k => $('fCast').querySelector(`[data-cast=${k}]`);
+const castMood = (c, on = true) => $('fCast').querySelectorAll('.cast').forEach(e => e.classList.toggle(c, on));
+const castName = k => k === st.kind ? st.name : friendName(k);
+const fPlace = (k, x, y, s = FS) => cast(k).setAttribute('transform', `translate(${x} ${y}) scale(${s})`);
+const homeOf = k => SPOT[k === st.kind ? 0 : 1 + friends().indexOf(k)];
+const ffx = (tag, a, dx, dy, dur, s, txt) => pt(tag, a, dx, dy, dur, s, txt, $('fFx'));
+const fStars = (x, y, n, r = 40, col = '#ffe08a') => { for (let i = 0; i < n; i++) ffx('text', { x: x + rnd(-r / 3, r / 3), y: y + rnd(-r / 3, r / 3), fill: col, 'font-size': rnd(12, 24).toFixed(0) }, rnd(-r, r), rnd(-r, r), rnd(700, 1300), 1.2, '✦'); };
+const fHearts = k => { const [x, y] = homeOf(k); for (let i = 0; i < 3; i++) setTimeout(() => ffx('text', { x: x + rnd(-18, 18), y: y - 112, fill: '#ff86a8', 'font-size': 18 }, rnd(-14, 14), -46, 1200, 1.2, '♥'), i * 130); };
+const fPos = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('fSvg').getScreenCTM().inverse()); return [p.x, p.y]; };
+const allLamps = () => [...$('fLights').querySelectorAll('.lamp')];
+const fDark = (a, b) => { $('fDark').classList.toggle('on', a); $('fDark2').classList.toggle('on', b); };
+
+/* ---------- Textfeld ---------- */
+function fPanel(cl, who, text, extra = '') {
+  const p = $('fSay');
+  p.className = cl;
+  $('fWho').textContent = who;
+  $('fTxt').innerHTML = esc(fmt(text)) + extra;
+  $('fBtn').hidden = true;
+  p.hidden = false;
+  p.style.animation = 'none'; void p.offsetWidth; p.style.animation = '';
+}
+const fHush = () => { $('fSay').hidden = true; };
+const VOICE = { niffler: 300, mondkalb: 520, phoenix: 760 };
+async function fLine(who, text) { // eine Textzeile, weiter mit Tippen
+  fPanel(who ? '' : 'narr', who ? castName(who) : '', text);
+  if (who) { tone(VOICE[who], .07, 'sine', .05); tone(VOICE[who] * 1.2, .09, 'sine', .05, .08); fHop(who); }
+  await fWait(350); // ein doppelter Tipper soll nichts überspringen
+  await fHold(done => { F.tap = done; });
+  SFX.tap();
+}
+const fTask = (text, n) => fPanel('task', '', text, n ? `<span class="pips">${'<i></i>'.repeat(n)}</span>` : '');
+const fPip = i => $('fTxt').querySelectorAll('.pips i')[i]?.classList.add('on');
+async function fAsk(who, text, label) {
+  fPanel(who ? 'ask' : 'narr ask', who ? castName(who) : '', text);
+  const b = $('fBtn');
+  b.textContent = label; b.hidden = false;
+  await fHold(done => { b.onclick = done; });
+}
+function fHop(k) {
+  cast(k)?.firstElementChild.animate([{ transform: 'none' }, { transform: 'translateY(-14px) scale(.97,1.04)', offset: .4 }, { transform: 'scale(1.04,.95)', offset: .8 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
+}
+
+/* ---------- Bühne ---------- */
+const STAR_AT = 'translate(180px,143px)';
+function fBuild(step) {
+  $('fTree').innerHTML = treeMarkup();
+  $('fTree').setAttribute('class', '');
+  $('fLights').innerHTML = '';
+  $('fLights').setAttribute('class', '');
+  const order = [...friends(), st.kind]; // das eigene Tier steht vorn
+  $('fCast').setAttribute('class', '');
+  $('fCast').innerHTML = order.map(k => { const [x, y] = homeOf(k); return `<g class="fslot" data-cast="${k}" transform="translate(${x} ${y}) scale(${FS})"><g>${castMarkup(k, k === st.kind ? st.wear : FRIEND_WEAR[k])}</g></g>`; }).join('');
+  if (!step) for (const k of order) cast(k).classList.add('gone');
+  $('fStar').innerHTML = `<g>${starSvg('gold')}</g>`;
+  $('fStar').firstElementChild.style.cssText = `transform:${STAR_AT};opacity:${step >= 2 ? 1 : 0}`;
+  if (step >= 3) for (const s of chainSegs(17)) fSegment(s, 0);
+  $('fGifts').innerHTML = [[132, 548, 36, '#d43a3a', '#f2c230'], [228, 550, 32, '#f2c230', '#15110c'], [30, 556, 30, '#15110c', '#f2c230'], [334, 556, 30, '#3a8a52', '#fbf5e6']].map(([x, y, w, c, r], i) => `<g class="deco" style="--d:${.5 + i * .12}s"><rect x="${x - w / 2}" y="${y - w * .8}" width="${w}" height="${w * .8}" rx="4" fill="${c}" stroke="#1d171f" stroke-width="2"/><path d="M${x} ${y - w * .8}v${w * .8}M${x - w / 2} ${y - w * .42}h${w}" stroke="${r}" stroke-width="5"/><path d="M${x} ${y - w * .8}c-12-12-16 0 0 0c12-12 16 0 0 0" fill="${r}" stroke="#1d171f" stroke-width="1.6"/></g>`).join('');
+  $('fGifts').setAttribute('class', '');
+  for (const id of ['fPat', 'fOwl', 'fFx', 'fSnow']) $(id).innerHTML = '';
+  $('fDark').classList.remove('cozy');
+  fDark(true, false);
+  fHush();
+  $('fTitle').hidden = true;
+}
+function fSegment(seg, ms) {
+  const g = document.createElementNS(NS, 'g');
+  g.innerHTML = wireSvg(seg.d) + seg.pts.map(lampSvg).join('');
+  $('fLights').appendChild(g);
+  if (!ms) return;
+  const w = g.firstElementChild, len = w.getTotalLength();
+  w.animate([{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: ms });
+  g.querySelectorAll('.lamp').forEach((l, i) => l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: (i + 1) * ms / (seg.pts.length + 1), fill: 'backwards' }));
+}
+
+/* ---------- Kapitel ---------- */
+const ARRIVE = {
+  niffler: { at: ['translateY(190px)', 'translateY(-26px)', 'none'], text: 'Hat hier jemand Weihnachten gesagt? Da glänzt doch bestimmt irgendwo was!' },
+  mondkalb: { at: ['translateX(-240px)', 'translate(-60px,-16px)', 'none'], text: 'Hallo … Wir sind den ganzen Weg durch den Schnee getapst. Nur für dich, {o}.' },
+  phoenix: { at: ['translate(-40px,-760px)', 'translateY(10px)', 'none'], text: '*zwitscher* Ich hab den Kamin genommen. Flohpulver kitzelt vielleicht in der Nase!' }
+};
+async function fEnter(k) {
+  const el = cast(k), c = el.querySelector('.cast');
+  el.classList.remove('gone');
+  if (k === 'phoenix') c.classList.add('flap');
+  ({ niffler: SFX.dig, mondkalb: SFX.tiptoe, phoenix: SFX.whoosh })[k]();
+  const flip = k === 'mondkalb' && homeOf(k)[0] > 180 ? ['translateX(240px)', 'translate(60px,-16px)', 'none'] : ARRIVE[k].at;
+  await fMove(el.firstElementChild, flip.map((transform, i) => ({ transform, offset: [0, .72, 1][i] })), 1300);
+  c.classList.remove('flap');
+}
+async function chArrive() {
+  await fWait(700);
+  await fLine('', 'Im Gemeinschaftsraum ist es ganz still. Nur das Feuer knistert, und draußen fällt leise der Schnee.');
+  fHush();
+  await fEnter(st.kind);
+  await fLine(st.kind, 'Schau mal, {o}! Unser Weihnachtsbaum. Aber er ist ja noch ganz dunkel …');
+  await fLine('', 'Klopf, klopf. Da ist jemand am Eingang!');
+  for (const k of friends()) { fHush(); await fEnter(k); await fLine(k, ARRIVE[k].text); }
+  castMood('joy'); friends().forEach(fHearts);
+  await fLine(st.kind, 'Meine Freunde sind da! Zusammen bringen wir den Baum zum Leuchten. Hilfst du uns, {o}?');
+  castMood('joy', false);
+}
+const DUG = ['Eine Socke! Die ist für Dobby.', 'Ein Knut!', 'Autsch, einer von Hagrids Felsenkeksen.', 'Ein Schokofrosch! Und weg ist er.', 'Noch ein Knut!', 'Da blitzt doch was …', 'Gleich! Ich hab ihn gleich!'];
+const KNUT = '<circle r="10" fill="#d08a5c" stroke="#5a2f14" stroke-width="2"/><circle r="5.5" fill="none" stroke="#5a2f14" stroke-width="1.4"/>', GLINT = '<path d="M0 -16L4 -4 16 0 4 4 0 16 -4 4 -16 0 -4 -4Z" fill="#ffe08a"/>';
+const DUG_SVG = ['<path d="M-7 -16h13v16l8 5a5 5 0 0 1-5 9l-14-7a4 4 0 0 1-2-4z" fill="url(#stripes)" stroke="#15110c" stroke-width="2"/>', KNUT, '<path d="M-13 3C-15 -8 -4 -13 4 -11C13 -10 16 0 12 7C6 13 -10 12 -13 3Z" fill="#a89a88" stroke="#3b3329" stroke-width="2"/><path d="M-5 -4h.1M4 -2h.1M-1 5h.1M8 4h.1" stroke="#3b3329" stroke-width="4" stroke-linecap="round"/>', `<g transform="scale(1.1)">${FSVG.frosch}</g>`, KNUT, GLINT, GLINT];
+function fThrow(svg, x, y, dx, h) { // Fundstück fliegt im Bogen durch die Luft
+  const g = document.createElementNS(NS, 'g');
+  g.innerHTML = svg;
+  $('fFx').appendChild(g);
+  g.animate([0, .25, .5, .75, 1].map(q => ({ transform: `translate(${x + dx * q}px,${y - 4 * h * q * (1 - q) + 14 * q}px) rotate(${dx * 5 * q}deg) scale(1.25)`, opacity: q < 1 ? 1 : 0 })), { duration: 1150 }).onfinish = () => g.remove();
+}
+async function chStar() {
+  await fLine('niffler', 'Ganz oben fehlt der goldene Stern. Ich rieche ihn! Er muss hier irgendwo unter den Dielen liegen.');
+  const el = cast('niffler'), c = el.querySelector('.cast'), [x, y] = homeOf('niffler');
+  fTask(`Tipp ${castName('niffler')} an und buddel mit!`, DUG.length);
+  const ring = document.createElementNS(NS, 'circle');
+  for (const [k, v] of Object.entries({ cx: x, cy: y - 55, r: 66, fill: 'none', stroke: '#ffe08a', 'stroke-width': 4, 'stroke-dasharray': '4 12', 'stroke-linecap': 'round' })) ring.setAttribute(k, v);
+  ring.style.transformOrigin = `${x}px ${y - 55}px`; ring.setAttribute('class', 'aim');
+  $('fFx').appendChild(ring);
+  for (let i = 0; i < DUG.length; i++) {
+    await fHold(done => { F.down = done; });
+    c.classList.add('digs'); SFX.dig(); buzz(15); fHop('niffler');
+    for (let d = 0; d < 9; d++) ffx('circle', { cx: x + rnd(-24, 24), cy: y, r: rnd(2, 5).toFixed(1), fill: pick(['#6b4426', '#8a5a34', '#4a2e18']) }, rnd(-60, 60), rnd(-90, -30), 700, 1);
+    fThrow(DUG_SVG[i], x, y - 20, (x > 180 ? -1 : 1) * rnd(40, 100), rnd(120, 170));
+    fTask(DUG[i], DUG.length);
+    for (let p = 0; p <= i; p++) fPip(p);
+    await fWait(520);
+    c.classList.remove('digs');
+  }
+  ring.remove(); fHush();
+  const s = $('fStar').firstElementChild;
+  SFX.tada(); buzz([20, 40, 20]); c.classList.add('joy'); fStars(x, y - 130, 14, 70);
+  await fMove(s, [{ transform: `translate(${x}px,${y - 20}px) scale(.2)`, opacity: 0 }, { transform: `translate(${x}px,${y - 142}px) scale(1.1)`, opacity: 1 }], 700, 'cubic-bezier(.2,1.4,.4,1)');
+  await fLine('niffler', 'Da ist er! Der goldene Stern! Ich geb ihn ja nur ungern wieder her … Aber für dich mach ich’s, {o}.');
+  fHush(); SFX.whoosh();
+  await fMove(s, [{ transform: `translate(${x}px,${y - 142}px) scale(1.1)`, opacity: 1 }, { transform: 'translate(180px,250px) scale(1.3) rotate(180deg)', opacity: 1, offset: .5 }, { transform: `${STAR_AT} rotate(360deg)`, opacity: 1 }], 1500);
+  s.style.opacity = 1; SFX.ach(); fStars(180, 143, 12, 60);
+  c.classList.remove('joy');
+  await fWait(500);
+}
+async function chChain() {
+  await fLine('mondkalb', 'Jetzt die Lichterkette. Ich tanze sie dir einmal um den ganzen Baum. Zeigst du mir den Weg?');
+  const segs = chainSegs(17), notes = [523, 587, 659, 784, 1047], slot = cast('mondkalb').firstElementChild;
+  fTask('Tipp auf den funkelnden Stern am Baum.', segs.length);
+  for (let i = 0; i < segs.length; i++) {
+    const [tx, ty] = [CHAIN[i + 1][0] + 180, CHAIN[i + 1][1] + 535];
+    const aim = document.createElementNS(NS, 'g');
+    aim.setAttribute('transform', `translate(${tx} ${ty})`);
+    aim.innerHTML = '<g class="aim"><circle r="24" fill="#ffe08a" opacity=".28"/><path d="M0 -15L3.5 -3.5 15 0 3.5 3.5 0 15 -3.5 3.5 -15 0 -3.5 -3.5Z" fill="#fff3c4" stroke="#8a5f14" stroke-width="1.5"/></g>';
+    $('fFx').appendChild(aim);
+    await fHold(done => { F.keep = true; F.down = (x, y) => { if (Math.hypot(x - tx, y - ty) < 52) done(); }; });
+    F.keep = false; F.down = null;
+    aim.remove(); fPip(i); buzz(15);
+    tone(notes[i], .5, 'triangle', .09); tone(notes[i] * 1.5, .5, 'sine', .04, .06);
+    fStars(tx, ty, 6, 34);
+    slot.animate([{ transform: 'none' }, { transform: 'translateY(-16px) scaleX(-1)', offset: .5 }, { transform: 'none' }], { duration: 700, easing: 'ease-in-out' });
+    fSegment(segs[i], 650);
+    await fWait(700);
+  }
+  await fLine('mondkalb', 'Huiii! Einmal rundherum. Jetzt ist mir ein kleines bisschen schwindelig.');
+}
+async function chLights() {
+  const k = 'phoenix', [hx, hy] = homeOf(k), c = cast(k).querySelector('.cast');
+  await fLine(k, 'Jetzt ich, jetzt ich! Mit meinen Federn zünde ich jedes einzelne Lämpchen an.');
+  fTask(`Wisch mit dem Finger über die Lichterkette. ${castName(k)} fliegt dir hinterher!`);
+  const lamps = allLamps(), left = new Set(lamps);
+  let tx = hx, ty = hy, x = hx, y = hy, n = 0;
+  c.classList.add('flap');
+  await fHold(done => {
+    const run = F;
+    const hit = (px, py) => {
+      tx = px; ty = Math.min(hy, py + 44);
+      for (const l of left) if (Math.hypot(l.dataset.x - px + 180, l.dataset.y - py + 535) < 30) {
+        l.classList.add('on'); left.delete(l); n++;
+        tone(700 + n * 22, .1, 'triangle', .05);
+        if (n % 3 === 0) buzz(8);
+      }
+      if (left.size <= lamps.length * .1) { F.down = F.move = null; F.keep = false; done(); }
+    };
+    F.keep = true; F.down = F.move = hit;
+    const fly = () => {
+      if (F !== run || !run.move) return;
+      x += (tx - x) * .16; y += (ty - y) * .16;
+      fPlace(k, x.toFixed(1), y.toFixed(1), .56);
+      if (Math.random() < .3) ffx('circle', { cx: x + rnd(-10, 10), cy: y - 30, r: rnd(1.5, 3).toFixed(1), fill: pick(['#ffd24a', '#ff9a2e']) }, rnd(-16, 16), rnd(20, 50), 800, .4);
+      requestAnimationFrame(fly);
+    };
+    requestAnimationFrame(fly);
+  });
+  left.forEach(l => l.classList.add('on'));
+  fHush(); SFX.whoosh();
+  await fHold(done => { // zurück auf den Platz
+    const t0 = performance.now(), sx = x, sy = y;
+    const back = now => { const q = clamp((now - t0) / 800, 0, 1), e = q * q * (3 - 2 * q); if (!F) return; fPlace(k, sx + (hx - sx) * e, sy + (hy - sy) * e, .56 + (FS - .56) * e); q < 1 ? requestAnimationFrame(back) : done(); };
+    requestAnimationFrame(back);
+  });
+  c.classList.remove('flap');
+  $('fLights').classList.add('twinkle'); $('fDark').classList.remove('on');
+  castMood('joy'); SFX.tada();
+  await fLine(st.kind, 'Er leuchtet! {o}, schau doch, er leuchtet!');
+  fHush();
+  castMood('joy', false);
+  for (const ms of [140, 90, 260, 70, 120]) { allLamps().forEach(l => l.classList.toggle('on')); tone(180, .06, 'square', .03); await fWait(ms); }
+  allLamps().forEach(l => l.classList.remove('on'));
+  $('fDark').classList.add('on'); SFX.hit(); buzz(60);
+  await fWait(900);
+  await fLine(st.kind, 'Oh nein! Was ist denn jetzt passiert?');
+}
+async function chWord() {
+  await fLine('', 'Da beginnt der goldene Stern ganz leise zu flüstern. Er gibt euch ein Rätsel auf …');
+  fHush();
+  while (!await finRiddle()) await fAsk(st.kind, 'Der Stern wartet noch auf sein Zauberwort. Wollen wir es noch mal versuchen?', 'Rätsel lösen');
+  $('fStar').querySelector('.star').classList.add('lit'); SFX.ach(); fStars(180, 143, 16, 80);
+  castMood('joy'); fHop(st.kind);
+  await fLine(st.kind, 'Ein Weasley-Pullover! Na klar! Schau, der Stern ist aufgewacht!');
+  castMood('joy', false);
+  await fLine('', 'Nur ein Zauber fehlt noch. Es ist der schönste von allen, und er gelingt nur mit einer glücklichen Erinnerung.');
+  await fAsk(st.kind, 'Denk an deine allerschönste Erinnerung, {o}. Hast du sie? Dann sprich mir nach …', 'Expecto Patronum!');
+  fHush();
+  await patronus();
+}
+const finRiddle = async () => {
+  finW = { w: CFG.finale.word, cat: 'Weihnachten im Fuchsbau', g: [], t: '', done: false, free: true };
+  wordMsg = ''; wordReveal = -1; wordShake = false;
+  const v = await modal(wordHtml(), [], 'sheet cancel word');
+  finW = null;
+  return v === 'solved';
+};
+function finWordTry(won) {
+  if (!won) return SFX.tick();
+  const P = finW;
+  P.done = P.won = true;
+  const flip = 550 + [...P.w].length * 140;
+  setTimeout(() => { SFX.tada(); buzz([20, 40, 20]); }, flip);
+  setTimeout(() => { if (finW === P) closeM('solved'); }, flip + 1300);
+}
+
+/* ---------- Patronus: ein silberner Dachs läuft um den Baum ---------- */
+const PATRONUS = '<g class="pat"><ellipse cx="-8" cy="-34" rx="104" ry="72" fill="url(#patG)"/><ellipse cx="-4" cy="-36" rx="78" ry="50" fill="url(#patG)"/><g fill="url(#silver)" stroke="#e9f7ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M-62 -34C-78 -40 -90 -30 -92 -18C-82 -16 -70 -18 -60 -24Z"/><path class="leg" style="transform-origin:-46px -18px" d="M-54 -20h15v17q-8 5-15 0z"/><path class="leg b" style="transform-origin:-4px -18px" d="M-12 -20h15v17q-8 5-15 0z"/><path d="M-22 -56C6 -56 20 -44 18 -28C16 -14 0 -10 -24 -10C-50 -10 -66 -16 -66 -32C-66 -48 -46 -56 -22 -56Z"/><path class="leg b" style="transform-origin:-36px -14px" d="M-44 -16h15v17q-8 5-15 0z"/><path class="leg" style="transform-origin:6px -14px" d="M-2 -16h15v17q-8 5-15 0z"/><g transform="translate(26 -46) rotate(4)"><circle cx="-17" cy="-21" r="7.5"/><circle cx="17" cy="-21" r="7.5"/><path d="M0 -29c-17 0-26 12-26 24 0 14 12 27 26 32 14-5 26-18 26-32 0-12-9-24-26-24z"/><path d="M-3 20C-6 8-13-7-22-16l8-7C-9-11-4 4-1 19zM3 20C6 8 13-7 22-16l-8-7C9-11 4 4 1 19z" fill="#5d9bd0" fill-opacity=".7" stroke="none"/><circle cx="-11" cy="-3" r="3.4" fill="#fff" stroke="none"/><circle cx="11" cy="-3" r="3.4" fill="#fff" stroke="none"/><ellipse cx="0" cy="22" rx="5" ry="3.6" fill="#3f7fb8" stroke="none"/></g></g></g>';
+async function patronus() {
+  fDark(true, true);
+  [392, 523, 659, 784, 988].forEach((f, i) => tone(f, 1.4, 'sine', .05, i * .16));
+  await fWait(900);
+  const g = $('fPat');
+  g.innerHTML = `<g>${PATRONUS}</g>`;
+  // Der Zeitstempel des ersten Bilds kann vor t0 liegen, deshalb ist q auf 0 bis 1 begrenzt
+  const b = g.firstElementChild, LAPS = 3, DUR = 9000;
+  buzz([15, 30, 15, 30, 40]);
+  await fHold(done => {
+    const t0 = performance.now(), run = F;
+    let lastSpark = 0, lap = 0;
+    const step = now => {
+      if (F !== run) return;
+      const q = clamp((now - t0) / DUR, 0, 1), th = -Math.PI / 2 + .9 + q * LAPS * 2 * Math.PI, r = 138 - 112 * q ** 1.3;
+      const x = 180 + Math.sin(th) * r, y = 600 - 420 * q ** .85 + Math.cos(th) * r * .2, depth = Math.cos(th), s = (1.05 - .6 * q) * Math.min(1, q * 14);
+      b.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - Math.abs(Math.sin(q * 130)) * 6 * s).toFixed(1)}) scale(${(depth >= 0 ? s : -s).toFixed(3)} ${s.toFixed(3)})`);
+      b.setAttribute('opacity', clamp(1 + depth * 1.7, 0, 1).toFixed(2)); // verschwindet weich hinter dem Baum
+      if (now - lastSpark > 55 && depth > -.5) { lastSpark = now; ffx('text', { x: x + rnd(-14, 14), y: y - 30 * s + rnd(-16, 16), fill: pick(['#ffffff', '#cfeaff', '#9fd4ff']), 'font-size': rnd(8, 18).toFixed(0) }, rnd(-18, 18), rnd(4, 34), 1500, .5, '✦'); }
+      if (Math.floor(q * LAPS) > lap) { lap++; tone([523, 659, 784][lap - 1], 1.6, 'sine', .06); tone([784, 988, 1175][lap - 1], 1.6, 'sine', .04, .12); }
+      q < 1 ? requestAnimationFrame(step) : done();
+    };
+    requestAnimationFrame(step);
+  });
+  g.innerHTML = '';
+  await fGlory();
+}
+async function fGlory() { // der Baum erwacht
+  $('fFlash').animate([{ opacity: 0 }, { opacity: 1, offset: .18 }, { opacity: 0 }], { duration: 1900, easing: 'ease-out' });
+  buzz([40, 40, 80]); SFX.tada();
+  fStars(180, 143, 26, 150, '#ffffff');
+  fStanding();
+  carol();
+  await fWait(1200);
+  const t = $('fTitle');
+  t.innerHTML = `Frohe Weihnachten, <span>${esc(CFG.finale.nick)}!</span>`;
+  t.hidden = false;
+  await fWait(8500);
+}
+function fStanding() { // Schlussbild: alles leuchtet, es schneit, die drei singen
+  fDark(false, false);
+  $('fDark').classList.add('cozy');
+  $('fStar').querySelector('.star').classList.add('lit');
+  $('fTree').classList.add('decked'); $('fGifts').classList.add('decked');
+  allLamps().forEach((l, i) => setTimeout(() => l.classList.add('on'), i * 35));
+  $('fLights').classList.add('twinkle');
+  castMood('joy'); $('fCast').classList.add('sing');
+  $('fSnow').innerHTML = Array.from({ length: 38 }, () => `<circle class="fsnow" cx="${rnd(0, 360).toFixed(0)}" cy="0" r="${rnd(1.4, 3.6).toFixed(1)}" fill="#fff" opacity="${rnd(.5, .95).toFixed(2)}" style="--sx:${rnd(-30, 30).toFixed(0)}px;animation-duration:${rnd(6, 12).toFixed(1)}s;animation-delay:-${rnd(0, 12).toFixed(1)}s"/>`).join('');
+  const run = F, note = () => { if (F !== run) return; const [x, y] = pick(SPOT); ffx('text', { x: x + rnd(-20, 20), y: y - 118, fill: pick(['#f2c230', '#fff3c4', '#ff9ec0']), 'font-size': 20 }, rnd(-20, 20), -60, 1600, 1.1, pick(['♪', '♫'])); setTimeout(note, 620); };
+  note();
+}
+
+/* ---------- „Stille Nacht“ als Spieluhr (Melodie von 1818, gemeinfrei) ---------- */
+const CAROL = 'g3 a1 g2 e6|g3 a1 g2 e6|D4 D2 b6|C4 C2 g6|a4 a2 C3 b1 a2|g3 a1 g2 e6|a4 a2 C3 b1 a2|g3 a1 g2 e6|D4 D2 F3 D1 b2|C6 E6|C3 g1 e2 g3 f1 d2|c12'; // Ton und Länge in Sechzehnteln
+const CAROL_BASS = ['cge', 'cge', 'gfb', 'cge', 'fca', 'cge', 'fca', 'cge', 'gfb', 'cge', 'cge', 'cge'];
+const HZ = { c: 523.25, d: 587.33, e: 659.26, f: 698.46, g: 783.99, a: 880, b: 987.77, C: 1046.5, D: 1174.66, E: 1318.51, F: 1396.91 };
+let carolBus = null;
+function carol() {
+  if (!prefs.sound) return;
+  tone(1, .01, 'sine', .0001); // legt bei Bedarf den AudioContext an
+  if (!AC) return;
+  carolStop(0);
+  const bus = AC.createGain(), echo = AC.createDelay(1), fb = AC.createGain(), S16 = .185, BAR = 12;
+  bus.gain.value = 1; echo.delayTime.value = .31; fb.gain.value = .28;
+  bus.connect(AC.destination); bus.connect(echo); echo.connect(fb); fb.connect(echo); fb.connect(AC.destination);
+  carolBus = bus;
+  const bell = (f, at, vol, len) => [[1, 1, len], [2.004, .3, len * .55], [4.02, .1, len * .25]].forEach(([m, v, d]) => {
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.frequency.value = f * m;
+    g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol * v, at + .008); g.gain.exponentialRampToValueAtTime(.0001, at + d);
+    o.connect(g); g.connect(bus); o.start(at); o.stop(at + d + .05);
+  });
+  const t0 = AC.currentTime + .35, bars = CAROL.split('|');
+  const playBar = (b, start) => {
+    let p = 0;
+    for (const n of bars[b].split(' ')) { bell(HZ[n[0]], start + p * S16, .1, 1.9); p += +n.slice(1); }
+    const [x, y, z] = CAROL_BASS[b];
+    [x, y, z, y, z, y].forEach((n, i) => bell(HZ[n] / (i ? 2 : 4), start + i * 2 * S16, .035, 1.2));
+  };
+  let k = 0;
+  const next = () => { // immer nur den nächsten Takt planen, das schont schwächere Handys
+    if (carolBus !== bus) return;
+    while (k < 2 * bars.length && t0 + k * BAR * S16 < AC.currentTime + 1.5) { playBar(k % bars.length, t0 + k * BAR * S16); k++; }
+    if (k < 2 * bars.length) setTimeout(next, 400);
+  };
+  next();
+}
+document.addEventListener('visibilitychange', () => { if (carolBus) document.hidden ? AC.suspend() : AC.resume(); });
+function carolStop(sec = 1.6) {
+  const bus = carolBus;
+  if (!bus) return;
+  carolBus = null;
+  bus.gain.setTargetAtTime(0, AC.currentTime, sec / 4 + .01);
+  setTimeout(() => bus.disconnect(), sec * 1000 + 200);
+}
+
+/* ---------- Brief und Geschenk ---------- */
+const finLetterText = () => CFG.finale.letter.replace('{bad}', st.n.bath > 1 ? `schon ${st.n.bath}-mal gebadet` : 'liebevoll gebadet');
+const PRESENT = '<svg viewBox="0 0 200 190"><ellipse cx="100" cy="180" rx="74" ry="9" fill="#000" opacity=".14"/><g class="box"><rect x="34" y="82" width="132" height="98" rx="8" fill="#a8322d" stroke="#1d171f" stroke-width="3.5"/><g fill="#f2c230"><circle cx="54" cy="112" r="4"/><circle cx="72" cy="150" r="4"/><circle cx="142" cy="120" r="4"/><circle cx="132" cy="160" r="4"/><circle cx="50" cy="164" r="3"/></g><path d="M100 82v98" stroke="#f2c230" stroke-width="20"/><rect x="26" y="62" width="148" height="28" rx="7" fill="#c0403a" stroke="#1d171f" stroke-width="3.5"/><path d="M100 63v26" stroke="#f2c230" stroke-width="20"/><path d="M100 62C84 22 40 22 46 46C50 62 82 62 100 62ZM100 62C116 22 160 22 154 46C150 62 118 62 100 62Z" fill="#f2c230" stroke="#1d171f" stroke-width="3.5" stroke-linejoin="round"/><circle cx="100" cy="58" r="10" fill="#e9b324" stroke="#1d171f" stroke-width="3.5"/></g></svg>';
+function spaSvg() { // das eigene Tier im Badezuber, mit Turban und Gurkenscheiben
+  const ey = parseFloat(KINDS[st.kind].o.eyesOpen.split(' ')[1]);
+  const slice = x => `<g transform="translate(${x} ${ey})"><circle r="16" fill="#5f9a3a" stroke="#1d171f" stroke-width="2.2"/><circle r="12.5" fill="#d9efb4"/><g fill="#a9cf7a"><circle cx="0" cy="-6.5" r="1.9"/><circle cx="6" cy="-1.5" r="1.9"/><circle cx="3.5" cy="5.5" r="1.9"/><circle cx="-3.5" cy="5.5" r="1.9"/><circle cx="-6" cy="-1.5" r="1.9"/></g></g>`;
+  const steam = [[-84, 0], [70, 1.1], [-40, 2]].map(([x, d]) => `<path class="steam" style="--d:-${d}s" d="M${x} -112c-9-10 9-18 0-30c-7-10 7-16 2-24" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>`).join('');
+  return `<svg class="spa" viewBox="-150 -212 300 262">${steam}<g transform="scale(1.05)">${castMarkup(st.kind, {})}${slice(-24)}${slice(24)}<path d="M-46 -132C-58 -172 -30 -196 2 -194C36 -196 58 -170 46 -132C22 -146 -22 -146 -46 -132Z" fill="#fbf5e6" stroke="#1d171f" stroke-width="2.4" stroke-linejoin="round"/><path d="M-36 -142C-20 -176 10 -186 34 -180M-10 -144C2 -168 22 -178 44 -164" stroke="#f2c230" stroke-width="5" fill="none" stroke-linecap="round"/></g><use href="#tubArt" transform="translate(0 -345)"/></svg>`;
+}
+const GIFT = CFG.finale.gift;
+async function finLetter() {
+  const mark = () => { st.fin.done = true; save(); };
+  await modal(`<div class="lhead">${SEAL2}<div><b>${esc(CFG.finale.letterTitle)}</b><span>nur für dich, ${esc(CFG.finale.nick)}</span></div></div><p class="lt">${esc(fmt(finLetterText()))}</p><p class="ps">PS: Unter dem Baum liegt noch etwas für dich.</p>`, ['Unter den Baum schauen'], 'letter');
+  mark();
+  await modal(`<h2 class="ctr">Für meine ${esc(CFG.finale.nick)}</h2><p class="sub ctr">Tipp auf das Geschenk, um es auszupacken.</p><button class="present" data-v="open" aria-label="Geschenk auspacken">${PRESENT}</button>`);
+  SFX.tada(); buzz([30, 50, 30, 50, 60]);
+  await modal(`${spaSvg()}<p class="sub kicker">Dein Geschenk</p><h2>${esc(GIFT.title)}</h2><p class="place">${esc(GIFT.place)}</p><p>${esc(GIFT.text)}</p><a class="btn link" href="${esc(GIFT.url)}" target="_blank" rel="noopener">Das Spa ansehen</a>`, ['♥ Danke!'], 'cancel');
+}
+async function chLetter() {
+  const back = !$('fSnow').childElementCount; // nach einer Unterbrechung steht das Schlussbild noch nicht
+  if (back) { fStanding(); carol(); await fWait(1500); }
+  $('fTitle').hidden = true;
+  const o = $('fOwl');
+  o.innerHTML = `<g>${OWL.replace('class="cast"', 'class="cast flap"')}</g>`;
+  SFX.whoosh(); setTimeout(SFX.hoot, 900);
+  await fMove(o.firstElementChild, [{ transform: 'translate(420px,60px)' }, { transform: 'translate(180px,360px)' }], 1700, 'cubic-bezier(.3,.6,.3,1)');
+  await fAsk('', 'Eine letzte Eule kommt durch den Schnee geflogen. Sie bringt einen Brief von jemandem, der dich sehr lieb hat.', 'Brief öffnen');
+  fHush();
+  await finLetter();
+  fMove(o.firstElementChild, [{ transform: 'translate(180px,360px)' }, { transform: 'translate(-170px,40px)' }], 1500, 'ease-in').catch(() => {});
+  if (!st.owned.pulli) {
+    st.owned.pulli = true; st.wear.neck = 'pulli'; save(); applyWear();
+    cast(st.kind).firstElementChild.innerHTML = castMarkup(st.kind, st.wear);
+    castMood('joy');
+    const [x, y] = homeOf(st.kind); fStars(x, y - 60, 16, 70); SFX.ach();
+    await fLine(st.kind, 'Und für mich war auch ein Päckchen dabei! Ein echter Weasley-Pullover mit meinem Anfangsbuchstaben!');
+  }
+  await fAsk(st.kind, 'Das ist das schönste Weihnachten im ganzen Schloss. Frohe Weihnachten, {o}!', 'Zurück in den Gemeinschaftsraum');
+}
+
+/* ---------- Ablauf des Finales ---------- */
+const CHAPTERS = [chArrive, chStar, chChain, chLights, chWord, chLetter];
+async function finale(from = 0) {
+  if (F || !st.name || st.hunt || modalOpen()) return;
+  stopAnim();
+  st.sleep = false; st.lastAct = Date.now();
+  F = { stops: new Set(), tap: null, down: null, move: null, keep: false };
+  if (visitor) visitorOut('translateY(-440px)');
+  fBuild(from);
+  $('fin').hidden = false;
+  try {
+    for (let i = from; i < CHAPTERS.length; i++) {
+      if (!st.fin.done) { st.fin.step = i; save(); }
+      await CHAPTERS[i]();
+    }
+  } catch (e) { if (e !== STOP) throw e; } finally { fEnd(); }
+}
+function fEnd() {
+  carolStop();
+  F = null;
+  $('fin').hidden = true;
+  $('fSnow').innerHTML = $('fFx').innerHTML = '';
+  idleOn = false; nextIdle = Date.now() + 2500; nextVisit = Date.now() + (st.fin.done ? 60e3 : 6000);
+  act();
+  if (st.fin.done) { joy(1500); hearts(4); }
+}
+$('fClose').addEventListener('click', () => { SFX.tap(); if (!F) return; F.closing = true; for (const stop of [...F.stops]) stop(); });
+$('fin').addEventListener('pointerdown', e => {
+  if (!F?.down || e.target.closest('#fClose')) return;
+  const d = F.down;
+  if (!F.keep) F.down = null;
+  d(...fPos(e));
+});
+// Weiterblättern erst beim Klick: Öffnet schon das Aufsetzen des Fingers einen Dialog, schließt das Loslassen ihn wieder
+const fNextLine = () => { const t = F.tap; F.tap = null; t(); };
+$('fin').addEventListener('click', e => { if (F?.tap && !e.target.closest('#fClose')) fNextLine(); });
+$('fin').addEventListener('pointermove', e => { if (F?.move && (e.pointerType !== 'mouse' || e.buttons)) F.move(...fPos(e)); });
+addEventListener('keydown', e => { if (F?.tap && !modalOpen() && (e.key === 'Enter' || e.key === ' ')) { fNextLine(); e.preventDefault(); } });
+
 /* ============ Bedienung ============ */
 $('actions').addEventListener('click', () => { SFX.tap(); buzz(8); });
 $('menuBtn').addEventListener('click', () => { SFX.tap(); menu(); });
+$('owlBtn').addEventListener('click', () => { SFX.tap(); owlPost(); });
+$('visitor').addEventListener('click', () => { if (visitor === 'owl') owlPost(); });
 $('wordBtn').addEventListener('click', () => { SFX.tap(); openWord(); });
 $('bFeed').addEventListener('click', feedMenu);
 $('bBath').addEventListener('click', bath);
